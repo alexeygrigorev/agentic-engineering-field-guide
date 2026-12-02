@@ -14,6 +14,7 @@ SCRAPES_DIR = PIPELINE_DATA_DIR / "scrapes"
 GLOBAL_DEDUP_CSV = PIPELINE_DATA_DIR / "all_jobs_dedup.csv"
 
 BUILTIN_JSON_DIR = PIPELINE_DATA_DIR / "builtin"
+ATS_JSON_DIR = PIPELINE_DATA_DIR / "ats"
 RAW_HTML_DIR = JOB_MARKET_ROOT / "jobs" / "raw"
 RAW_YAML_DIR = JOB_MARKET_ROOT / "data_raw"
 STRUCTURED_YAML_DIR = JOB_MARKET_ROOT / "data_structured"
@@ -30,6 +31,7 @@ def ensure_base_dirs() -> None:
         PIPELINE_DATA_DIR,
         SCRAPES_DIR,
         BUILTIN_JSON_DIR,
+        ATS_JSON_DIR,
         RAW_HTML_DIR,
         RAW_YAML_DIR,
         STRUCTURED_YAML_DIR,
