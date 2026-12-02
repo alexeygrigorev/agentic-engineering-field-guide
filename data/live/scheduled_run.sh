@@ -16,7 +16,7 @@ cd "$CHECKOUT"
 git fetch origin main
 git checkout -B main origin/main
 
-uv run python data/live/scripts/run_monthly_ats.py --date "$SNAP_DATE"
+./data/live/run_monthly.sh --date "$SNAP_DATE"
 
 git add -f "data/live/data/ats" "data/live/data/scrapes/$SNAP_DATE" "data/live/data/all_jobs_dedup.csv" "data/live/data_raw/$SNAP_DATE"
 if git diff --cached --quiet; then

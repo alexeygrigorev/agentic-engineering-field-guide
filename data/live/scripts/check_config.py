@@ -14,8 +14,10 @@ assert len(s.GREENHOUSE_BOARDS) >= 10, s.GREENHOUSE_BOARDS
 # scheduled + manual entrypoints must use the permitted ATS runner
 ats_src = (Path(__file__).resolve().parent / "run_monthly_ats.py").read_text()
 assert "scrape_ats_boards.py" in ats_src
+manual = (Path(__file__).resolve().parent.parent / "run_monthly.sh").read_text()
+assert "run_monthly_ats.py" in manual, "run_monthly.sh must invoke the ATS runner"
 sched = (Path(__file__).resolve().parent.parent / "scheduled_run.sh").read_text()
-assert "run_monthly_ats.py" in sched, "scheduled_run.sh must invoke the ATS runner"
+assert ("run_monthly_ats.py" in sched or "run_monthly.sh" in sched), "scheduled_run.sh must invoke the ATS runner"
 # legacy Built In path must stay blocked by default
 bi_src = (Path(__file__).resolve().parent / "scrape_builtin_requests.py").read_text()
 assert "--allow-blocked-source" in bi_src
