@@ -1,7 +1,7 @@
 # Source change: Built In -> Greenhouse ATS API
 
 ## Status
-Active monthly source from Dec 2025 onward: Greenhouse Job Board API.
+Active monthly source from Dec 2026 onward: Greenhouse Job Board API.
 Legacy Built In datasets are preserved untouched (see below). No new Built In
 requests are made by CI or the monthly timer.
 
@@ -60,7 +60,7 @@ Staged ATS collection 2026-12-02 (this change, before merge):
   US/UK-heavy (HelloFresh is the main Berlin contributor, and most of its
   Berlin postings are non-engineering and correctly excluded by the role
   filter). Do NOT compare ATS months to Built In months as a trend; treat Dec
-  2025 onward as a new ATS-sample series. Analysis must label the source break.
+  2026 onward as a new ATS-sample series. Analysis must label the source break.
 
 ## Provenance
 - Old datasets preserved: `data/live/data/builtin/`,
