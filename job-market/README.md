@@ -13,13 +13,13 @@ A later archive backfill brought the raw historical dataset to 12,584 vacancies.
 
 ## Live Built In Snapshots
 
-The November 13 pilot sampled 15 locations. The later collector fetches all available result pages across the three cities and removes jobs already in the live collection. These counts come from the dated deduplicated CSV files. [Collector change](https://github.com/alexeygrigorev/agentic-engineering-field-guide/pull/2)
+The November 13 pilot sampled 15 locations. For the two later Built In crawls, I fetched all available result pages across the three cities and removed jobs already in the live collection. These counts come from the dated deduplicated CSV files. [Collector change](https://github.com/alexeygrigorev/agentic-engineering-field-guide/pull/2)
 
 - [November 13, 2026](../data/live/data/scrapes/2026-11-13/all_jobs_dedup.csv). The 15-location pilot added 1,341 postings.
 - [November 14, 2026](../data/live/data/scrapes/2026-11-14/all_jobs_dedup.csv). The three-city crawl added 6,215 postings.
 - [November 25, 2026](../data/live/data/scrapes/2026-11-25/all_jobs_dedup.csv). The three-city crawl added 879 postings. Berlin contributed 68, London 209 and New York 602.
 
-As of November 25, the live collection contains 8,435 retained listings, including the pilot. [Cumulative CSV](../data/live/data/all_jobs_dedup.csv)
+As of November 25, the live collection contains 8,435 retained listings, including the pilot. [November 25 cumulative CSV](https://github.com/alexeygrigorev/agentic-engineering-field-guide/blob/79ec4c08d849cfd9320dbb5438b74bcf223f7353/data/live/data/all_jobs_dedup.csv)
 
 ## Skill and AI Mention Counts
 
@@ -28,6 +28,10 @@ I used GLM-5.3-Flash with the `jobs-v2` schema to extract explicit mentions from
 For the trend analysis, I linked reposts when they shared a job ID or normalized URL. I also linked them when their company, title and location matched. The resulting 17,625 vacancies had 48 entries without a usable publication date, which are excluded from publication-period counts. I assign each vacancy its earliest valid publication date and use that date to place it in a comparison period. [Deduplication and time windows](https://github.com/alexeygrigorev/research-dump/blob/7bcf7cc507187b4747850ffcf644c3da7378f04e/agentic-engineering-field-guide/reports/TRENDS.md)
 
 The sample reflects the archive pages that were available and the vacancies Built In showed on collection days. The three cities in the live crawls account for a large share of the autumn sample. The cohorts also cover different lengths of time. Take the sample size into account when comparing titles or periods. [Methodology and source sensitivity](https://github.com/alexeygrigorev/research-dump/blob/7bcf7cc507187b4747850ffcf644c3da7378f04e/agentic-engineering-field-guide/reports/TRENDS.md)
+
+## Greenhouse Collection From December 2026
+
+The monthly collector now uses the Greenhouse Job Board API. It searches twelve employer boards for jobs in Berlin, London and New York. I track those postings as a separate series because the source and employer coverage changed. The analysis above uses the November Built In extractions. [Source change](../data/live/SOURCE_CHANGE.md)
 
 ## Run the Live Collector
 

@@ -320,7 +320,16 @@ def main():
     parser.add_argument("--exclude-previous", action="store_true", help="Skip ids already in data/all_jobs_dedup.csv (off by default: each month is a full snapshot)")
     parser.add_argument("--workers", type=int, default=6, help="Concurrent role threads per city")
     parser.add_argument("--seed", type=str, default=None, help="Random seed (default: scraped_date)")
+    parser.add_argument("--allow-blocked-source", action="store_true", help="Explicit opt-in to the blocked Built In path (not used by CI or the monthly timer)")
     args = parser.parse_args()
+
+    if not args.allow_blocked_source:
+        print("REFUSED: Built In listing queries are blocked.", file=sys.stderr)
+        print("robots.txt disallows `/jobs*?search=` (the role-search path this script uses).", file=sys.stderr)
+        print("Built In Community Terms of Use (2025-05-23) s3 prohibits scraping via bots/crawlers.", file=sys.stderr)
+        print("No sanctioned Built In feed or written permission exists in this repo.", file=sys.stderr)
+        print("Use data/live/scripts/scrape_ats_boards.py (documented Greenhouse API) instead.", file=sys.stderr)
+        sys.exit(2)
 
     scraped_date = args.date
     date_stamp = scraped_date.replace("-", "")

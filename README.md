@@ -16,7 +16,7 @@ I explain what counts as an AI development tool in the role overview.
 
 ## Job Market Data
 
-See the [data and methodology](job-market/) for the source counts and extraction rules. Browse the [live Built In snapshots](data/live/data/scrapes/) by collection date.
+See the [data and methodology](job-market/) for the source counts and extraction rules. Browse the [published monthly snapshots](data/live/data/scrapes/) by collection date.
 
 ## Interview Preparation
 
