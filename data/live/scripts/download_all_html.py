@@ -2,14 +2,13 @@
 """
 Simple HTTP-based job scraper for Built In - no Playwright needed.
 Uses requests library instead of browser automation.
-Downloads with 8 threads for parallel processing.
+Downloads job details sequentially.
 """
 import time
 import csv
 import random
 import sys
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
 
 import requests
@@ -49,6 +48,7 @@ def fetch_html(url, timeout=60, retries=3):
     """Fetch HTML from a single URL with retries."""
     for attempt in range(retries):
         try:
+            time.sleep(2)
             with requests.Session() as session:
                 session.trust_env = False
                 response = session.get(
@@ -150,7 +150,7 @@ def save_html(url, html, scraped_date):
 
 def main():
     import argparse
-    parser = argparse.ArgumentParser(description='Download job HTMLs with 8 threads')
+    parser = argparse.ArgumentParser(description='Download job HTMLs')
     parser.add_argument('--csv', type=str, help='Path to CSV file with job links (default: data/all_jobs_dedup.csv)')
     parser.add_argument('--limit', type=int, help='Limit number of URLs to download (for testing)')
     args = parser.parse_args()
@@ -159,7 +159,6 @@ def main():
 
     print("="*60)
     print("Simple HTTP Job Scraper (no Playwright)")
-    print("8-Threaded Download")
     print("="*60)
 
     # Read URLs from CSV
@@ -179,31 +178,23 @@ def main():
 
     print(f"\nFound {len(rows)} URLs in {csv_file}")
     print(f"Already downloaded: {len(existing_files)}")
-    print(f"Threads: 8")
     print(f"Retries per URL: 3")
     print(f"Output root: {RAW_DIR}")
     print(f"\nStarting download...\n")
 
     failed_urls = []
 
-    # Process with 8 threads
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        futures = {
-            executor.submit(process_url, i, row, len(rows)): (i, row["link"])
-            for i, row in enumerate(rows, 1)
-        }
-
-        for future in as_completed(futures):
-            result = future.result()
-            if result is not True and result != "skip":  # Failed
-                failed_urls.append(result[1] if isinstance(result, tuple) else result)
+    for i, row in enumerate(rows, 1):
+        result = process_url(i, row, len(rows))
+        if result is not True and result != "skip":
+            failed_urls.append(result[1] if isinstance(result, tuple) else result)
 
     # Save failed URLs
     if failed_urls:
         FAILED_FILE.parent.mkdir(parents=True, exist_ok=True)
         with open(FAILED_FILE, 'w', encoding='utf-8') as f:
             f.write('\n'.join(failed_urls))
-        print(f"\n{len(failed_urls)} URLs failed - saved to {FAILED_FILE}")
+        sys.exit(f"{len(failed_urls)} URLs failed - saved to {FAILED_FILE}")
 
     print("\n" + "="*60)
     print(f"COMPLETE: {success_count} downloaded, {skipped_count} skipped, {failed_count} failed")

@@ -104,6 +104,7 @@ def fetch_page(url: str, retries: int = 3) -> str | None:
     """Fetch a page directly and stop on access or rate-limit responses."""
     for attempt in range(retries):
         try:
+            time.sleep(2)
             with requests.Session() as session:
                 session.trust_env = False
                 resp = session.get(url, headers=HEADERS, timeout=60)
@@ -213,7 +214,7 @@ def scrape_city_role(
     url_p1 = build_search_url(base_url, role, page_num=1)
     html_p1 = fetch_page(url_p1)
     if not html_p1:
-        return []
+        raise RuntimeError(f"No response for {city_id}/{role} page 1")
 
     jobs = extract_jobs_from_html(html_p1, base_domain)
     max_page = extract_max_page(html_p1)
@@ -229,8 +230,9 @@ def scrape_city_role(
     for p in extra_pages:
         url_p = build_search_url(base_url, role, page_num=p)
         html_p = fetch_page(url_p)
-        if html_p:
-            jobs.extend(extract_jobs_from_html(html_p, base_domain))
+        if not html_p:
+            raise RuntimeError(f"No response for {city_id}/{role} page {p}")
+        jobs.extend(extract_jobs_from_html(html_p, base_domain))
 
     for job in jobs:
         job["city"] = city_id
@@ -281,10 +283,12 @@ def scrape_city(
             role = futures[future]
             try:
                 role_jobs = future.result()
-                raw_jobs.extend(role_jobs)
-                print(f"  {role:20s}: {len(role_jobs):3d} raw cards")
-            except Exception as e:
-                print(f"  {role:20s}: ERROR {e}")
+            except Exception:
+                for pending in futures:
+                    pending.cancel()
+                raise
+            raw_jobs.extend(role_jobs)
+            print(f"  {role:20s}: {len(role_jobs):3d} raw cards")
 
     # Deduplicate within city by id and (title, company), filter spam & prior months
     seen_ids: set[str] = set()
@@ -320,7 +324,7 @@ def main():
     parser.add_argument("--pages-per-role", type=int, default=0, help="Pages per (city, role); 0 = all pages (default)")
     parser.add_argument("--sample-per-city", type=int, default=0, help="Random sample size per city-month (0 = no cap, default)")
     parser.add_argument("--exclude-previous", action="store_true", help="Skip ids already in data/all_jobs_dedup.csv (off by default: each month is a full snapshot)")
-    parser.add_argument("--workers", type=int, default=6, help="Concurrent role threads per city")
+    parser.add_argument("--workers", type=int, default=1, help="Concurrent role threads per city")
     parser.add_argument("--seed", type=str, default=None, help="Random seed (default: scraped_date)")
     args = parser.parse_args()
 
