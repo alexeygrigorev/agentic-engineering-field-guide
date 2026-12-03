@@ -29,9 +29,9 @@ For the trend analysis, I linked reposts when they shared a job ID or normalized
 
 The sample reflects the archive pages that were available and the vacancies Built In showed on collection days. The three cities in the live crawls account for a large share of the autumn sample. The cohorts also cover different lengths of time. Take the sample size into account when comparing titles or periods. [Methodology and source sensitivity](https://github.com/alexeygrigorev/research-dump/blob/7bcf7cc507187b4747850ffcf644c3da7378f04e/agentic-engineering-field-guide/reports/TRENDS.md)
 
-## Greenhouse Collection From December 2026
+## Live Collection Source
 
-The monthly collector now uses the Greenhouse Job Board API. It searches twelve employer boards for jobs in Berlin, London and New York. I track those postings as a separate series because the source and employer coverage changed. The analysis above uses the November Built In extractions. [Source change](../data/live/SOURCE_CHANGE.md)
+The monthly collector uses Built In for Berlin, London, and New York. The analysis above uses the November Built In extractions. [Monthly crawl source](../data/live/SOURCE_CHANGE.md)
 
 ## Run the Live Collector
 

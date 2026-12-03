@@ -2,7 +2,6 @@
 """
 Simple HTTP-based job scraper for Built In - no Playwright needed.
 Uses requests library instead of browser automation.
-Proxy: DataImpulse (same as the fetch-youtube skill), Oxylabs fallback.
 Downloads with 8 threads for parallel processing.
 """
 import time
@@ -20,7 +19,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from proxy_config import get_requests_proxies, proxy_provider
 
 # Paths
 SCRIPT_DIR = Path(__file__).parent
@@ -47,24 +45,21 @@ existing_files = {infer_job_id_from_filename(path) for path in iter_files(RAW_DI
 existing_lock = threading.Lock()
 
 
-def get_proxy():
-    """Proxies dict for requests — DataImpulse first, Oxylabs fallback."""
-    return get_requests_proxies()
-
-
 def fetch_html(url, timeout=60, retries=3):
     """Fetch HTML from a single URL with retries."""
     for attempt in range(retries):
         try:
-            response = requests.get(
-                url,
-                proxies=get_proxy(),
-                timeout=timeout,
-                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-            )
-            response.raise_for_status()
-            return response.text, None
-        except Exception as e:
+            with requests.Session() as session:
+                session.trust_env = False
+                response = session.get(
+                    url, timeout=timeout,
+                    headers={"User-Agent": "AgenticEngineeringFieldGuide/1.0"},
+                )
+                response.raise_for_status()
+                return response.text, None
+        except requests.RequestException as e:
+            if e.response is not None and e.response.status_code in {401, 403, 429}:
+                raise
             if attempt < retries - 1:
                 time.sleep(5 * (attempt + 1))
                 continue
@@ -165,7 +160,6 @@ def main():
     print("="*60)
     print("Simple HTTP Job Scraper (no Playwright)")
     print("8-Threaded Download")
-    print(f"Proxy: {proxy_provider() or 'none (direct)'}")
     print("="*60)
 
     # Read URLs from CSV

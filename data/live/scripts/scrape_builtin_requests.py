@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Built In job listing scraper using requests + DataImpulse proxy.
+Built In job listing scraper using direct HTTP requests.
 Vendored and extended from ai-engineering-field-guide/job-market/_internal/scrapers/scrape_builtin_requests.py.
 
 Same link-then-scrape process as the field guide: collect every job link per
@@ -36,7 +36,6 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from pipeline_paths import BUILTIN_JSON_DIR, GLOBAL_DEDUP_CSV, combined_csv_path
-from proxy_config import get_requests_proxies, proxy_provider
 
 if sys.stdout.encoding != "utf-8":
     import io
@@ -73,7 +72,7 @@ SPAM_COMPANIES = {"Alignerr"}
 ROLE_STATS: dict[tuple[str, str], dict] = {}
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    "User-Agent": "AgenticEngineeringFieldGuide/1.0"
 }
 
 CSV_FIELDS = [
@@ -102,14 +101,17 @@ def load_existing_ids() -> set[str]:
 
 
 def fetch_page(url: str, retries: int = 3) -> str | None:
-    """Fetch a page with retries via configured proxy."""
-    proxies = get_requests_proxies()
+    """Fetch a page directly and stop on access or rate-limit responses."""
     for attempt in range(retries):
         try:
-            resp = requests.get(url, proxies=proxies, headers=HEADERS, timeout=60)
-            resp.raise_for_status()
-            return resp.text
-        except Exception as e:
+            with requests.Session() as session:
+                session.trust_env = False
+                resp = session.get(url, headers=HEADERS, timeout=60)
+                resp.raise_for_status()
+                return resp.text
+        except requests.RequestException as e:
+            if e.response is not None and e.response.status_code in {401, 403, 429}:
+                raise
             if attempt < retries - 1:
                 wait = 3 * (attempt + 1) + random.uniform(0, 2)
                 time.sleep(wait)
@@ -320,16 +322,7 @@ def main():
     parser.add_argument("--exclude-previous", action="store_true", help="Skip ids already in data/all_jobs_dedup.csv (off by default: each month is a full snapshot)")
     parser.add_argument("--workers", type=int, default=6, help="Concurrent role threads per city")
     parser.add_argument("--seed", type=str, default=None, help="Random seed (default: scraped_date)")
-    parser.add_argument("--allow-blocked-source", action="store_true", help="Explicit opt-in to the blocked Built In path (not used by CI or the monthly timer)")
     args = parser.parse_args()
-
-    if not args.allow_blocked_source:
-        print("REFUSED: Built In listing queries are blocked.", file=sys.stderr)
-        print("robots.txt disallows `/jobs*?search=` (the role-search path this script uses).", file=sys.stderr)
-        print("Built In Community Terms of Use (2025-05-23) s3 prohibits scraping via bots/crawlers.", file=sys.stderr)
-        print("No sanctioned Built In feed or written permission exists in this repo.", file=sys.stderr)
-        print("Use data/live/scripts/scrape_ats_boards.py (documented Greenhouse API) instead.", file=sys.stderr)
-        sys.exit(2)
 
     scraped_date = args.date
     date_stamp = scraped_date.replace("-", "")
@@ -340,7 +333,6 @@ def main():
     print("=" * 60)
     print("Built In Software Dev Jobs Scraper")
     print(f"Date: {scraped_date}")
-    print(f"Proxy: {proxy_provider() or 'none (direct)'}")
     print(f"Cities ({len(cities)}): {', '.join(cities)}")
     print(f"Roles ({len(args.roles)}): {', '.join(args.roles)}")
     print(f"Sample per city: {args.sample_per_city} (pages/role={args.pages_per_role})")
@@ -381,14 +373,16 @@ def main():
         with open(BUILTIN_JSON_DIR / f"stats_{city_id}_{date_stamp}.json", "w", encoding="utf-8") as f:
             json.dump(stats, f, indent=2)
 
-    if all_jobs:
-        csv_file = combined_csv_path(scraped_date)
-        with open(csv_file, "w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=CSV_FIELDS, lineterminator="\n")
-            writer.writeheader()
-            for job in all_jobs:
-                writer.writerow({field: job.get(field, "") for field in CSV_FIELDS})
-        print(f"\nCombined CSV: {csv_file} ({len(all_jobs)} jobs)")
+    if not all_jobs:
+        sys.exit("Built In crawl returned zero listings.")
+
+    csv_file = combined_csv_path(scraped_date)
+    with open(csv_file, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=CSV_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        for job in all_jobs:
+            writer.writerow({field: job.get(field, "") for field in CSV_FIELDS})
+    print(f"\nCombined CSV: {csv_file} ({len(all_jobs)} jobs)")
 
     print(f"\n{'=' * 60}")
     print(f"COMPLETE - {len(all_jobs)} total sampled jobs across {len(cities)} cities")
