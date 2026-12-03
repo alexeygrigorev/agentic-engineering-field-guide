@@ -1,0 +1,82 @@
+{
+  "name": "jobs-v2-builtin-live-2026-11",
+  "provenance": {
+    "extraction_source": "https://github.com/alexeygrigorev/research-dump/blob/7bcf7cc507187b4747850ffcf644c3da7378f04e/agentic-engineering-field-guide/data/live/extracted/vacancies.jsonl.gz",
+    "pinned_repo": "alexeygrigorev/research-dump",
+    "pinned_commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+    "pinned_extraction_sha256": "ccb121d9e78653bd9983e32dc9490e250abff235933cb3b6432148aab52aaa49",
+    "model": "glm-5.3-flash",
+    "prompt_version": "jobs-v2",
+    "normalizer_version": "conservative-v1",
+    "raw_input_commits": {
+      "2026-11-14": "59126d538145ec21faed82bc648cbd5536048de3",
+      "2026-11-25": "79ec4c08d849cfd9320dbb5438b74bcf223f7353"
+    },
+    "raw_inputs": {
+      "2026-11-14": {
+        "snapshot_date": "2026-11-14",
+        "listing_csv": "data/live/data/scrapes/2026-11-14/all_jobs_dedup.csv",
+        "listing_rows": 6215,
+        "detail_files": 6214,
+        "missing_descriptions": 1,
+        "unique_texts": 5896,
+        "listing_csv_sha256": "b0dae5af553f42de2391c82c03a6d3c0ce0a25797fc2d3966f2c09d63d61fb82",
+        "detail_manifest_sha256": "d476d30d98bd307e3770a91aac2a731dfd30efc73131c3e52c212dd85061bb33",
+        "detail_manifest_definition": "sha256 of sorted \"<yaml file name>\\t<sha256>\\n\" lines"
+      },
+      "2026-11-25": {
+        "snapshot_date": "2026-11-25",
+        "listing_csv": "data/live/data/scrapes/2026-11-25/all_jobs_dedup.csv",
+        "listing_rows": 879,
+        "detail_files": 879,
+        "missing_descriptions": 0,
+        "unique_texts": 865,
+        "listing_csv_sha256": "8190e43630701b6d0970e4275efd89684844f22565cdd491979a62f9ece9d382",
+        "detail_manifest_sha256": "94e4bd83bd0119bd98027de9232381132210bf8875732952a4ad86d8ef32e21a",
+        "detail_manifest_definition": "sha256 of sorted \"<yaml file name>\\t<sha256>\\n\" lines"
+      }
+    }
+  },
+  "validation": {
+    "rows": 7094,
+    "status": {
+      "error": 32,
+      "missing_description": 1,
+      "ok": 7061
+    },
+    "ok_rate_excluding_missing": 0.9955,
+    "min_ok_rate": 0.99,
+    "error_reasons": {
+      "ValueError: salary bound not in evidence": 20,
+      "ValueError: unsupported evidence": 12
+    },
+    "evidence_regrounded_rows": 7061,
+    "evidence_regrounding": "pinned extract_jobs.validate re-run on every ok row against the text normalized from local raw files",
+    "pinned_regressions": "check_extraction.fixtures passed"
+  },
+  "counts": {
+    "rows": 7094,
+    "unique_vacancies": 7016,
+    "repost_rows_in_cohort": 78,
+    "prior_rows_used_for_dedup": 0,
+    "skill_mentions": 104079,
+    "ai_mentions": 13753,
+    "undated_unique_vacancies": 1
+  },
+  "thresholds": {
+    "skills_min_vacancies": 10,
+    "ai_mentions_min_vacancies": 3
+  },
+  "files": {
+    "aggregates/ai_mentions.csv": "88bc3bceae7faeba8e1eb1021bd2cd1e92139b2a4949aed243500b3d1ce0da36",
+    "aggregates/ai_tool_groups.csv": "38edabc468ecf66d9dae56636655e2438ce8530fa9f9d344deb180467a278b0e",
+    "aggregates/breakdowns.csv": "a51259b103e052e6d5b249ac7c67faac8734b19219e4282059d8a9205194864b",
+    "aggregates/cohorts.csv": "7f7c61e02cdea30d8055ec55077008bc43af4ca6c02c420752140b95c8196c85",
+    "aggregates/salary.csv": "7f5b178d1f9784a21b0b788950899a8bb9baa5336891f3ade4702882ebf8f00e",
+    "aggregates/skills.csv": "f3245c24f07a7e0f63f2778760d95a5e9ed71a3d1f573152b5d03a200c31e1a7",
+    "ai_mentions.csv.gz": "ae6eb170fd149c4ee6cba36bb025207d3a4a060118ba48163b2f49561b4e115b",
+    "sample.jsonl": "c77022ae8dd10d37433c3f99220d1bd3fdea7f95dadbf9e33b79e5b39c525dcc",
+    "skills.csv.gz": "e5293c2aea72858f35c7fe93521085487616c248a7cf9726abf7d71ec16de737",
+    "vacancies.csv.gz": "3a31b5a7d173798c49c0ed1ffde503e57239657dde76c40b2be131e244bec24c"
+  }
+}

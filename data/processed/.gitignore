@@ -1,0 +1,4 @@
+# Pinned upstream files fetched by scripts/pinned.py (verified by sha256).
+.pinned/
+# Local pipeline runs. Normalized inputs contain full descriptions, so they stay local.
+work/

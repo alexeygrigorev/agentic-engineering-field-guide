@@ -1,0 +1,963 @@
+skill,vacancies_n,share_pct,required_n,preferred_n,mentioned_n,denominator
+communication,3087,44.21,2919,83,85,6983
+python,3034,43.45,1700,446,888,6983
+typescript,2292,32.82,1334,385,576,6983
+aws,2250,32.22,891,701,658,6983
+react,1919,27.48,1067,383,473,6983
+ci cd,1811,25.93,1272,321,218,6983
+distributed systems,1734,24.83,1357,245,132,6983
+kubernetes,1679,24.04,736,514,430,6983
+mentoring,1500,21.48,1201,136,163,6983
+java,1482,21.22,615,202,666,6983
+go,1234,17.67,369,289,577,6983
+observability,1139,16.31,734,193,212,6983
+docker,1094,15.67,491,331,272,6983
+javascript,1070,15.32,648,120,302,6983
+c,1051,15.05,444,186,453,6983
+terraform,1014,14.52,278,501,235,6983
+sql,1006,14.41,746,112,148,6983
+node js,988,14.15,522,134,332,6983
+postgresql,980,14.03,440,205,335,6983
+gcp,896,12.83,86,445,365,6983
+collaboration,848,12.14,749,32,67,6983
+problem solving,827,11.84,783,27,17,6983
+microservices,726,10.4,496,85,146,6983
+azure,704,10.08,103,238,363,6983
+api design,648,9.28,557,46,45,6983
+agile,618,8.85,433,66,119,6983
+git,616,8.82,448,90,78,6983
+infrastructure as code,612,8.76,254,326,32,6983
+code review,604,8.65,483,10,111,6983
+linux,604,8.65,517,47,40,6983
+testing,581,8.32,486,17,78,6983
+kafka,575,8.23,152,228,195,6983
+rest apis,553,7.92,483,27,43,6983
+rust,536,7.68,86,181,274,6983
+automated testing,512,7.33,388,81,43,6983
+system design,507,7.26,472,16,19,6983
+mentorship,500,7.16,396,21,83,6983
+backend development,499,7.15,466,13,20,6983
+data pipelines,474,6.79,402,42,30,6983
+graphql,430,6.16,133,115,182,6983
+redis,424,6.07,106,106,212,6983
+next js,400,5.73,181,103,116,6983
+technical leadership,399,5.71,367,20,12,6983
+cloud infrastructure,382,5.47,148,190,44,6983
+kotlin,353,5.06,108,84,162,6983
+security,348,4.98,242,51,55,6983
+postgres,347,4.97,135,69,143,6983
+machine learning,333,4.77,135,128,70,6983
+angular,325,4.65,104,63,158,6983
+bash,319,4.57,267,18,34,6983
+event driven architecture,317,4.54,186,88,43,6983
+mysql,315,4.51,91,47,177,6983
+ownership,308,4.41,281,9,18,6983
+mongodb,300,4.3,77,82,141,6983
+spring boot,290,4.15,206,42,42,6983
+css,285,4.08,239,20,26,6983
+debugging,278,3.98,256,11,12,6983
+leadership,276,3.95,254,11,11,6983
+devops,274,3.92,146,74,54,6983
+fastapi,273,3.91,108,68,97,6983
+software engineering,269,3.85,257,6,6,6983
+github actions,264,3.78,64,76,124,6983
+apis,260,3.72,203,25,32,6983
+unit testing,258,3.69,224,20,14,6983
+nosql,257,3.68,127,47,83,6983
+engineering management,255,3.65,245,8,2,6983
+relational databases,251,3.59,198,27,26,6983
+datadog,248,3.55,47,88,113,6983
+audio processing,241,3.45,1,240,0,6983
+people management,237,3.39,224,10,3,6983
+html,236,3.38,191,20,25,6983
+incident response,235,3.37,189,17,29,6983
+grafana,233,3.34,49,114,70,6983
+rest,229,3.28,137,28,64,6983
+web crawlers,229,3.28,0,229,0,6983
+performance optimization,228,3.27,169,43,16,6983
+grpc,227,3.25,75,53,99,6983
+software architecture,219,3.14,191,16,12,6983
+django,215,3.08,69,54,92,6983
+react native,213,3.05,77,72,64,6983
+snowflake,211,3.02,38,85,88,6983
+scala,201,2.88,22,50,129,6983
+data modeling,197,2.82,171,11,15,6983
+prometheus,196,2.81,34,104,58,6983
+databases,195,2.79,132,33,30,6983
+golang,187,2.68,77,45,65,6983
+net,184,2.63,116,27,41,6983
+on call,184,2.63,140,8,36,6983
+cloud computing,180,2.58,138,30,12,6983
+elasticsearch,179,2.56,29,70,80,6983
+full stack development,178,2.55,138,15,25,6983
+production systems,177,2.53,176,1,0,6983
+jenkins,175,2.51,53,35,87,6983
+cross functional collaboration,173,2.48,159,9,5,6983
+distributed data processing systems,172,2.46,0,172,0,6983
+hiring,166,2.38,155,4,7,6983
+dynamodb,165,2.36,46,41,78,6983
+stakeholder management,163,2.33,148,9,6,6983
+open source,161,2.31,22,124,15,6983
+containers,160,2.29,107,30,23,6983
+rag,160,2.29,90,51,19,6983
+opentelemetry,159,2.28,29,74,56,6983
+object oriented programming,157,2.25,139,6,12,6983
+accessibility,155,2.22,100,27,28,6983
+ruby on rails,154,2.21,57,45,53,6983
+networking,153,2.19,93,36,24,6983
+prompt engineering,150,2.15,96,42,12,6983
+system architecture,148,2.12,132,4,12,6983
+databricks,147,2.11,20,80,47,6983
+temporal,144,2.06,26,79,39,6983
+google cloud platform,143,2.05,44,45,54,6983
+ml training data,143,2.05,0,143,0,6983
+test driven development,141,2.02,105,27,9,6983
+architecture,136,1.95,119,3,14,6983
+ruby,133,1.9,29,23,81,6983
+api development,132,1.89,104,17,11,6983
+data engineering,132,1.89,91,27,14,6983
+aws lambda,129,1.85,58,28,43,6983
+written communication,127,1.82,123,3,1,6983
+dbt,124,1.78,40,40,44,6983
+helm,124,1.78,34,55,35,6983
+monitoring,124,1.78,89,11,24,6983
+playwright,124,1.78,31,39,54,6983
+airflow,123,1.76,22,46,55,6983
+bigquery,123,1.76,20,27,76,6983
+clickhouse,122,1.75,17,46,59,6983
+jira,120,1.72,68,30,22,6983
+vector databases,119,1.7,40,63,16,6983
+design systems,118,1.69,66,46,6,6983
+sql server,117,1.68,56,19,42,6983
+swift,117,1.68,43,43,31,6983
+backend engineering,116,1.66,104,2,10,6983
+english,116,1.66,113,3,0,6983
+google cloud,116,1.66,12,40,64,6983
+rabbitmq,115,1.65,20,41,54,6983
+data structures,114,1.63,102,5,7,6983
+mcp,113,1.62,32,59,22,6983
+teamwork,112,1.6,102,6,4,6983
+apache spark,111,1.59,31,41,39,6983
+computer science degree,110,1.58,82,24,4,6983
+data structures and algorithms,110,1.58,104,5,1,6983
+php,109,1.56,49,26,34,6983
+cloud platforms,108,1.55,75,22,11,6983
+continuous integration,107,1.53,64,21,22,6983
+etl,105,1.5,66,21,18,6983
+langchain,105,1.5,28,51,26,6983
+vue,104,1.49,14,22,68,6983
+github,103,1.48,37,13,53,6983
+test automation,103,1.48,84,5,14,6983
+jest,102,1.46,39,24,39,6983
+nosql databases,101,1.45,57,8,36,6983
+communication skills,100,1.43,82,6,12,6983
+backend systems,99,1.42,92,1,6,6983
+oracle,99,1.42,37,19,43,6983
+pytorch,99,1.42,20,49,30,6983
+cloud,98,1.4,61,20,17,6983
+coaching,98,1.4,94,0,4,6983
+team leadership,97,1.39,89,7,1,6983
+documentation,95,1.36,76,7,12,6983
+vue js,95,1.36,20,18,57,6983
+automation,94,1.35,69,9,16,6983
+redux,94,1.35,24,26,44,6983
+spring,94,1.35,63,8,23,6983
+caching,93,1.33,57,14,22,6983
+flask,93,1.33,25,24,44,6983
+websockets,93,1.33,35,43,15,6983
+continuous delivery,92,1.32,62,8,22,6983
+restful apis,91,1.3,84,3,4,6983
+a b testing,90,1.29,47,21,22,6983
+apache kafka,88,1.26,35,32,21,6983
+oauth,87,1.25,45,28,14,6983
+algorithms,85,1.22,77,5,3,6983
+backend,85,1.22,70,2,13,6983
+incident management,85,1.22,68,3,14,6983
+saas,85,1.22,40,34,12,6983
+domain driven design,84,1.2,46,24,14,6983
+project management,83,1.19,71,7,5,6983
+containerization,82,1.17,53,22,7,6983
+design patterns,82,1.17,76,3,3,6983
+software testing,82,1.17,72,4,6,6983
+tailwind css,80,1.15,32,16,32,6983
+langgraph,79,1.13,16,39,24,6983
+scrum,79,1.13,37,15,27,6983
+spark,79,1.13,19,26,34,6983
+code reviews,78,1.12,62,0,16,6983
+mlops,78,1.12,37,27,14,6983
+technical documentation,78,1.12,66,4,8,6983
+cypress,77,1.1,16,21,40,6983
+frontend,77,1.1,48,12,17,6983
+adaptability,76,1.09,64,9,3,6983
+agile scrum,76,1.09,54,14,8,6983
+fintech,76,1.09,8,64,4,6983
+frontend development,76,1.09,57,12,7,6983
+opensearch,76,1.09,14,40,22,6983
+jwt,75,1.07,46,11,18,6983
+llm,75,1.07,60,12,3,6983
+ansible,74,1.06,15,23,36,6983
+hipaa,73,1.05,16,49,8,6983
+nestjs,73,1.05,24,24,25,6983
+salesforce,73,1.05,28,30,15,6983
+api integration,72,1.03,62,4,6,6983
+azure devops,72,1.03,26,25,21,6983
+attention to detail,71,1.02,67,0,4,6983
+html5,70,1.0,56,2,12,6983
+payments,70,1.0,18,48,4,6983
+concurrency,69,0.99,59,6,4,6983
+serverless,69,0.99,29,24,16,6983
+software development,68,0.97,64,2,2,6983
+agile methodologies,67,0.96,55,7,5,6983
+cassandra,67,0.96,8,16,43,6983
+gradle,67,0.96,17,11,39,6983
+microsoft azure,67,0.96,24,20,24,6983
+blockchain,66,0.95,20,28,18,6983
+computer science,66,0.95,36,21,9,6983
+gitops,66,0.95,28,20,18,6983
+authentication,65,0.93,43,15,7,6983
+platform engineering,65,0.93,43,18,4,6983
+vite,65,0.93,16,11,38,6983
+ai agents,64,0.92,47,10,7,6983
+cybersecurity,64,0.92,17,38,9,6983
+express,64,0.92,25,6,33,6983
+secure coding,64,0.92,56,3,5,6983
+tdd,64,0.92,30,11,23,6983
+coaching and mentoring,63,0.9,58,2,3,6983
+computer science fundamentals,63,0.9,56,5,2,6983
+oauth 2 0,62,0.89,39,16,7,6983
+reliability,62,0.89,51,4,7,6983
+state management,62,0.89,52,3,7,6983
+devsecops,61,0.87,35,17,9,6983
+integration testing,61,0.87,48,7,6,6983
+junit,61,0.87,29,5,27,6983
+product sense,61,0.87,59,1,1,6983
+pulumi,61,0.87,13,15,33,6983
+android,60,0.86,40,10,10,6983
+autonomy,60,0.86,56,4,0,6983
+figma,60,0.86,24,18,18,6983
+sre,60,0.86,28,22,10,6983
+oidc,59,0.84,32,16,11,6983
+stakeholder communication,59,0.84,57,0,2,6983
+application security,58,0.83,44,13,1,6983
+data visualization,57,0.82,16,27,14,6983
+event driven architectures,57,0.82,32,20,5,6983
+llms,57,0.82,44,11,2,6983
+object oriented design,57,0.82,50,5,2,6983
+data governance,56,0.8,31,20,5,6983
+event driven systems,56,0.8,38,14,4,6983
+performance testing,56,0.8,26,22,8,6983
+soc 2,56,0.8,16,36,4,6983
+version control,56,0.8,45,4,7,6983
+json,55,0.79,43,3,9,6983
+monitoring and observability,55,0.79,44,6,5,6983
+open source contributions,55,0.79,3,50,2,6983
+sentry,55,0.79,8,7,40,6983
+splunk,55,0.79,14,18,23,6983
+technical writing,55,0.79,49,3,3,6983
+cloudformation,54,0.77,6,19,29,6983
+message queues,54,0.77,34,17,3,6983
+threat modeling,54,0.77,38,6,10,6983
+low latency systems,53,0.76,32,18,3,6983
+saml,53,0.76,33,13,7,6983
+tensorflow,53,0.76,8,26,19,6983
+iam,52,0.74,33,9,10,6983
+pytest,52,0.74,21,7,24,6983
+rbac,52,0.74,22,21,9,6983
+aws cdk,51,0.73,13,19,19,6983
+webhooks,51,0.73,32,10,9,6983
+backend services,50,0.72,45,2,3,6983
+dagster,50,0.72,5,22,23,6983
+nodejs,50,0.72,18,13,19,6983
+tailwind,50,0.72,9,12,29,6983
+webpack,50,0.72,9,11,30,6983
+open source contribution,49,0.7,2,40,7,6983
+openapi,49,0.7,24,16,9,6983
+product mindset,49,0.7,47,2,0,6983
+react js,49,0.7,33,6,10,6983
+soap,49,0.7,28,5,16,6983
+developer tooling,48,0.69,24,17,7,6983
+engineering leadership,48,0.69,46,2,0,6983
+gitlab,48,0.69,16,12,20,6983
+rest api,48,0.69,39,1,8,6983
+celery,47,0.67,8,21,18,6983
+claude code,47,0.67,28,5,14,6983
+feature flags,47,0.67,18,19,10,6983
+generative ai,47,0.67,32,10,5,6983
+maven,47,0.67,21,6,20,6983
+prisma,47,0.67,13,15,19,6983
+stripe,47,0.67,12,22,13,6983
+troubleshooting,47,0.67,45,2,0,6983
+apache iceberg,46,0.66,14,18,14,6983
+argocd,46,0.66,6,17,23,6983
+cryptography,46,0.66,17,23,6,6983
+cuda,46,0.66,10,27,9,6983
+fhir,46,0.66,9,29,8,6983
+performance engineering,46,0.66,24,19,3,6983
+responsive design,46,0.66,39,5,2,6983
+security engineering,46,0.66,31,13,2,6983
+selenium,46,0.66,9,15,22,6983
+systems design,46,0.66,41,3,2,6983
+apache flink,45,0.64,6,22,17,6983
+identity and access management,45,0.64,25,14,6,6983
+scalability,45,0.64,34,6,5,6983
+elixir,44,0.63,12,18,14,6983
+functional programming,44,0.63,16,18,10,6983
+ios,44,0.63,25,6,13,6983
+mobile development,44,0.63,21,19,4,6983
+performance profiling,44,0.63,32,8,4,6983
+algorithms and data structures,43,0.62,42,0,1,6983
+circleci,43,0.62,5,6,32,6983
+cloud security,43,0.62,32,10,1,6983
+jquery,43,0.62,23,7,13,6983
+swiftui,43,0.62,24,12,7,6983
+monitoring and alerting,42,0.6,35,3,4,6983
+oauth2,42,0.6,33,6,3,6983
+team management,42,0.6,37,5,0,6983
+neo4j,41,0.59,4,28,9,6983
+on call incident response,41,0.59,36,2,3,6983
+sqlalchemy,41,0.59,15,8,18,6983
+bazel,40,0.57,5,25,10,6983
+cloudflare,40,0.57,5,8,27,6983
+laravel,40,0.57,16,11,13,6983
+net core,40,0.57,27,4,9,6983
+time management,40,0.57,38,2,0,6983
+computer vision,39,0.56,12,19,8,6983
+css3,39,0.56,36,1,2,6983
+distributed data processing,39,0.56,2,37,0,6983
+flutter,39,0.56,5,17,17,6983
+frontend architecture,39,0.56,33,4,2,6983
+gitlab ci,39,0.56,6,4,29,6983
+software development lifecycle,39,0.56,35,1,3,6983
+startup experience,39,0.56,9,29,1,6983
+confluence,38,0.54,21,13,4,6983
+hibernate,38,0.54,25,3,10,6983
+openid connect,38,0.54,19,10,9,6983
+pandas,38,0.54,18,10,10,6983
+retrieval augmented generation,38,0.54,17,14,7,6983
+s3,38,0.54,14,6,18,6983
+storybook,38,0.54,9,17,12,6983
+trpc,38,0.54,7,15,16,6983
+dynatrace,37,0.53,10,6,21,6983
+experimentation,37,0.53,22,8,7,6983
+flink,37,0.53,7,10,20,6983
+systems thinking,37,0.53,32,2,3,6983
+workflow orchestration,37,0.53,15,17,5,6983
+apache airflow,36,0.52,9,20,7,6983
+delta lake,36,0.52,2,18,16,6983
+multithreading,36,0.52,28,4,4,6983
+pair programming,36,0.52,25,2,9,6983
+real time systems,36,0.52,14,18,4,6983
+service oriented architecture,36,0.52,25,4,7,6983
+site reliability engineering,36,0.52,24,4,8,6983
+software design,36,0.52,34,2,0,6983
+product judgment,35,0.5,33,2,0,6983
+software development life cycle,35,0.5,33,2,0,6983
+sqs,35,0.5,14,9,12,6983
+vitest,35,0.5,10,6,19,6983
+xml,35,0.5,24,3,8,6983
+cursor,34,0.49,9,7,18,6983
+data warehousing,34,0.49,20,7,7,6983
+http,34,0.49,26,2,6,6983
+nlp,34,0.49,12,18,4,6983
+programming,34,0.49,33,1,0,6983
+sdlc,34,0.49,28,3,3,6983
+vllm,34,0.49,5,22,7,6983
+authentication and authorization,33,0.47,27,4,2,6983
+data analysis,33,0.47,22,1,10,6983
+database design,33,0.47,29,2,2,6983
+fedramp,33,0.47,6,21,6,6983
+microservices architecture,33,0.47,27,3,3,6983
+openshift,33,0.47,14,10,9,6983
+pci dss,33,0.47,9,17,7,6983
+product thinking,33,0.47,32,1,0,6983
+secrets management,33,0.47,22,8,3,6983
+shell scripting,33,0.47,23,6,4,6983
+statistics,33,0.47,25,8,0,6983
+web development,33,0.47,27,2,4,6983
+embedded systems,32,0.46,14,14,4,6983
+jetpack compose,32,0.46,17,9,7,6983
+powershell,32,0.46,15,9,8,6983
+protobuf,32,0.46,11,13,8,6983
+react testing library,32,0.46,13,6,13,6983
+reactjs,32,0.46,14,8,10,6983
+sso,32,0.46,12,11,9,6983
+ai coding tools,31,0.44,29,1,1,6983
+asynchronous programming,31,0.44,23,7,1,6983
+c c,31,0.44,4,3,24,6983
+german,31,0.44,5,25,1,6983
+hl7,31,0.44,8,19,4,6983
+load testing,31,0.44,22,3,6,6983
+people leadership,31,0.44,29,0,2,6983
+redshift,31,0.44,2,9,20,6983
+rest api design,31,0.44,29,1,1,6983
+sass,31,0.44,12,3,16,6983
+agentic systems,30,0.43,20,10,0,6983
+agile development,30,0.43,27,3,0,6983
+fix protocol,30,0.43,11,15,4,6983
+infrastructure,30,0.43,14,6,10,6983
+sdk development,30,0.43,15,11,4,6983
+zustand,30,0.43,5,8,17,6983
+amazon s3,29,0.42,10,7,12,6983
+cloud native architecture,29,0.42,25,3,1,6983
+continuous deployment,29,0.42,8,1,20,6983
+developer experience,29,0.42,19,4,6,6983
+embeddings,29,0.42,17,5,7,6983
+llamaindex,29,0.42,3,18,8,6983
+new relic,29,0.42,1,8,20,6983
+operating systems,29,0.42,14,9,6,6983
+scikit learn,29,0.42,9,10,10,6983
+technical communication,29,0.42,27,1,1,6983
+ai assisted development,28,0.4,26,1,1,6983
+billing systems,28,0.4,11,13,4,6983
+data science,28,0.4,7,15,6,6983
+ebpf,28,0.4,4,22,2,6983
+graph databases,28,0.4,7,17,5,6983
+ios development,28,0.4,18,9,1,6983
+microsoft sql server,28,0.4,15,5,8,6983
+mlflow,28,0.4,3,13,12,6983
+pydantic,28,0.4,11,6,11,6983
+root cause analysis,28,0.4,24,0,4,6983
+systems programming,28,0.4,23,4,1,6983
+ux,28,0.4,21,3,4,6983
+ux design,28,0.4,16,5,7,6983
+vector search,28,0.4,10,13,5,6983
+vercel,28,0.4,8,13,7,6983
+bootstrap,27,0.39,7,8,12,6983
+buildkite,27,0.39,3,14,10,6983
+cloud native,27,0.39,23,4,0,6983
+customer collaboration,27,0.39,21,4,2,6983
+data modelling,27,0.39,25,2,0,6983
+data quality,27,0.39,26,1,0,6983
+performance tuning,27,0.39,19,4,4,6983
+ray,27,0.39,1,10,16,6983
+restful api design,27,0.39,26,0,1,6983
+robotics,27,0.39,4,18,5,6983
+scalable systems,27,0.39,24,3,0,6983
+asp net,26,0.37,16,2,8,6983
+auth0,26,0.37,7,4,15,6983
+backend architecture,26,0.37,26,0,0,6983
+clean code,26,0.37,22,0,4,6983
+cloud architecture,26,0.37,20,4,2,6983
+cross team collaboration,26,0.37,23,2,1,6983
+ecs,26,0.37,6,5,15,6983
+end to end testing,26,0.37,18,4,4,6983
+entity framework,26,0.37,15,4,7,6983
+fine tuning,26,0.37,7,15,4,6983
+full stack engineering,26,0.37,26,0,0,6983
+kanban,26,0.37,7,5,14,6983
+knowledge graphs,26,0.37,9,13,4,6983
+numpy,26,0.37,10,7,9,6983
+product management,26,0.37,21,2,3,6983
+pub sub,26,0.37,5,6,15,6983
+rdbms,26,0.37,9,2,15,6983
+reliability engineering,26,0.37,19,4,3,6983
+solution architecture,26,0.37,20,4,2,6983
+supabase,26,0.37,5,9,12,6983
+third party integrations,26,0.37,18,6,2,6983
+web security,26,0.37,19,5,2,6983
+websocket,26,0.37,13,7,6,6983
+amazon sqs,25,0.36,7,9,9,6983
+api testing,25,0.36,20,4,1,6983
+container orchestration,25,0.36,11,11,3,6983
+data architecture,25,0.36,21,3,1,6983
+kinesis,25,0.36,4,8,13,6983
+prefect,25,0.36,2,6,17,6983
+software design patterns,25,0.36,23,2,0,6983
+sql databases,25,0.36,14,2,9,6983
+stakeholder collaboration,25,0.36,23,2,0,6983
+svelte,25,0.36,2,6,17,6983
+ui ux,25,0.36,17,7,1,6983
+vendor management,25,0.36,18,5,2,6983
+amazon web services,24,0.34,6,5,13,6983
+asp net core,24,0.34,20,0,4,6983
+disaster recovery,24,0.34,18,2,4,6983
+event sourcing,24,0.34,7,14,3,6983
+gitlab ci cd,24,0.34,7,8,9,6983
+hipaa compliance,24,0.34,10,11,3,6983
+multi tenant saas,24,0.34,3,18,3,6983
+mvvm,24,0.34,13,2,9,6983
+postman,24,0.34,8,7,9,6983
+react query,24,0.34,5,9,10,6983
+recruiting,24,0.34,20,1,3,6983
+systems architecture,24,0.34,18,2,4,6983
+third party api integration,24,0.34,20,4,0,6983
+angularjs,23,0.33,11,2,10,6983
+argo cd,23,0.33,4,12,7,6983
+aws ecs,23,0.33,9,8,6,6983
+aws s3,23,0.33,14,3,6,6983
+cloudflare workers,23,0.33,2,18,3,6983
+cloudwatch,23,0.33,3,8,12,6983
+customer focus,23,0.33,16,5,2,6983
+embedded linux,23,0.33,14,8,1,6983
+istio,23,0.33,3,12,8,6983
+openai,23,0.33,3,8,12,6983
+pki,23,0.33,8,12,3,6983
+protocol buffers,23,0.33,8,2,13,6983
+servicenow,23,0.33,7,13,3,6983
+slos,23,0.33,21,0,2,6983
+ui ux design,23,0.33,12,10,1,6983
+web performance,23,0.33,15,4,4,6983
+c net,22,0.32,7,9,7,6983
+cosmos db,22,0.32,4,8,10,6983
+cucumber,22,0.32,9,7,6,6983
+database schema design,22,0.32,20,0,2,6983
+developer tools,22,0.32,4,16,2,6983
+english communication,22,0.32,22,0,0,6983
+github copilot,22,0.32,4,4,14,6983
+multi tenancy,22,0.32,13,8,1,6983
+nextjs,22,0.32,9,7,7,6983
+power bi,22,0.32,3,10,9,6983
+production operations,22,0.32,21,0,1,6983
+system integration,22,0.32,21,0,1,6983
+tls,22,0.32,15,6,1,6983
+web applications,22,0.32,20,1,1,6983
+webrtc,22,0.32,6,13,3,6983
+windows,22,0.32,12,4,6,6983
+agentic ai,21,0.3,14,6,1,6983
+clean architecture,21,0.3,13,2,6,6983
+compliance,21,0.3,10,8,3,6983
+electron,21,0.3,5,8,8,6983
+empathy,21,0.3,15,2,4,6983
+etl elt,21,0.3,16,2,3,6983
+fastify,21,0.3,3,8,10,6983
+finops,21,0.3,7,8,6,6983
+gdpr,21,0.3,9,3,9,6983
+large language models,21,0.3,13,7,1,6983
+parquet,21,0.3,6,9,6,6983
+scim,21,0.3,12,6,3,6983
+shopify,21,0.3,10,6,5,6983
+tableau,21,0.3,2,10,9,6983
+agent frameworks,20,0.29,7,9,4,6983
+analytics,20,0.29,12,5,3,6983
+api gateway,20,0.29,5,7,8,6983
+aws bedrock,20,0.29,3,12,5,6983
+capacity planning,20,0.29,9,6,5,6983
+chaos engineering,20,0.29,3,12,5,6983
+code quality,20,0.29,18,0,2,6983
+dependency injection,20,0.29,18,2,0,6983
+expo,20,0.29,6,11,3,6983
+hadoop,20,0.29,2,6,12,6983
+interpersonal skills,20,0.29,19,1,0,6983
+nats,20,0.29,4,1,15,6983
+on call operations,20,0.29,15,2,3,6983
+programming languages,20,0.29,19,1,0,6983
+progressive delivery,20,0.29,8,11,1,6983
+pyspark,20,0.29,8,6,6,6983
+software engineering fundamentals,20,0.29,20,0,0,6983
+storage systems,20,0.29,8,7,5,6983
+trading systems,20,0.29,3,14,3,6983
+visual studio,20,0.29,14,3,3,6983
+web application development,20,0.29,15,1,4,6983
+wordpress,20,0.29,14,3,3,6983
+aws glue,19,0.27,4,5,10,6983
+business acumen,19,0.27,16,2,1,6983
+cloud networking,19,0.27,15,4,0,6983
+data infrastructure,19,0.27,15,2,2,6983
+deep learning,19,0.27,5,6,8,6983
+financial services,19,0.27,3,16,0,6983
+gpu infrastructure,19,0.27,8,7,4,6983
+iso 27001,19,0.27,5,10,4,6983
+multi cloud,19,0.27,3,15,1,6983
+amazon rds,18,0.26,8,5,5,6983
+apache beam,18,0.26,3,8,7,6983
+aws sqs,18,0.26,6,5,7,6983
+aws step functions,18,0.26,6,4,8,6983
+bdd,18,0.26,8,8,2,6983
+big data,18,0.26,9,5,4,6983
+cloud deployment,18,0.26,10,8,0,6983
+cloud services,18,0.26,16,2,0,6983
+cqrs,18,0.26,7,8,3,6983
+critical thinking,18,0.26,17,0,1,6983
+customer communication,18,0.26,16,2,0,6983
+data processing,18,0.26,9,7,2,6983
+distributed computing,18,0.26,6,4,8,6983
+django rest framework,18,0.26,8,5,5,6983
+enterprise architecture,18,0.26,17,0,1,6983
+frontend frameworks,18,0.26,10,7,1,6983
+fullstack development,18,0.26,9,5,4,6983
+healthcare,18,0.26,0,18,0,6983
+iot,18,0.26,3,12,3,6983
+mathematics,18,0.26,12,4,2,6983
+micro frontends,18,0.26,10,6,2,6983
+ml infrastructure,18,0.26,6,12,1,6983
+mockito,18,0.26,11,0,7,6983
+natural language processing,18,0.26,4,4,10,6983
+ocr,18,0.26,7,8,3,6983
+ownership mindset,18,0.26,18,0,0,6983
+pagerduty,18,0.26,2,2,14,6983
+performance management,18,0.26,17,0,1,6983
+prototyping,18,0.26,15,2,1,6983
+retrieval,18,0.26,13,1,4,6983
+smart contracts,18,0.26,6,9,3,6983
+solutions engineering,18,0.26,13,3,2,6983
+tcp ip,18,0.26,12,4,2,6983
+technical strategy,18,0.26,18,0,0,6983
+testing frameworks,18,0.26,12,4,2,6983
+virtualization,18,0.26,7,8,3,6983
+agentic workflows,17,0.24,10,6,1,6983
+ai ml,17,0.24,6,8,3,6983
+amazon eks,17,0.24,6,4,7,6983
+android development,17,0.24,10,6,1,6983
+api integrations,17,0.24,11,3,3,6983
+appium,17,0.24,3,3,11,6983
+authorization,17,0.24,13,3,1,6983
+cloud native architectures,17,0.24,8,7,2,6983
+cmake,17,0.24,8,6,3,6983
+db2,17,0.24,7,5,5,6983
+defi,17,0.24,5,10,2,6983
+drizzle,17,0.24,4,8,5,6983
+eks,17,0.24,6,5,6,6983
+evals,17,0.24,11,5,1,6983
+financial markets,17,0.24,7,9,1,6983
+healthcare domain,17,0.24,0,17,0,6983
+high availability,17,0.24,14,3,0,6983
+kotlin multiplatform,17,0.24,2,9,6,6983
+llm apis,17,0.24,12,5,0,6983
+openstack,17,0.24,4,4,9,6983
+orms,17,0.24,15,1,1,6983
+performance,17,0.24,14,1,2,6983
+prompt design,17,0.24,3,14,0,6983
+rdma,17,0.24,5,8,4,6983
+recommendation systems,17,0.24,7,8,2,6983
+reinforcement learning,17,0.24,2,9,6,6983
+solana,17,0.24,1,11,5,6983
+solidity,17,0.24,7,10,0,6983
+tanstack query,17,0.24,4,4,9,6983
+vulnerability management,17,0.24,11,3,3,6983
+wpf,17,0.24,5,9,3,6983
+agent orchestration,16,0.23,13,2,1,6983
+ai coding agents,16,0.23,16,0,0,6983
+apex,16,0.23,14,2,0,6983
+aws govcloud,16,0.23,2,14,0,6983
+bitbucket,16,0.23,8,2,6,6983
+concurrent programming,16,0.23,16,0,0,6983
+contract testing,16,0.23,11,5,0,6983
+data security,16,0.23,10,4,2,6983
+electrical engineering,16,0.23,13,1,2,6983
+evaluation frameworks,16,0.23,9,4,3,6983
+front end frameworks,16,0.23,6,4,6,6983
+full stack web development,16,0.23,15,1,0,6983
+langfuse,16,0.23,0,10,6,6983
+langsmith,16,0.23,1,7,8,6983
+llm evaluation,16,0.23,6,10,0,6983
+material ui,16,0.23,3,9,4,6983
+model evaluation,16,0.23,8,6,2,6983
+networking protocols,16,0.23,3,11,2,6983
+nginx,16,0.23,3,3,10,6983
+okta,16,0.23,6,5,5,6983
+penetration testing,16,0.23,7,6,3,6983
+perl,16,0.23,7,3,6,6983
+pl sql,16,0.23,14,1,1,6983
+risk management,16,0.23,13,0,3,6983
+rspec,16,0.23,6,3,7,6983
+supply chain security,16,0.23,8,8,0,6983
+systems integration,16,0.23,13,3,0,6983
+tailwindcss,16,0.23,4,5,7,6983
+ui design,16,0.23,8,5,3,6983
+user experience,16,0.23,11,4,1,6983
+written and verbal communication,16,0.23,15,0,1,6983
+chef,15,0.21,3,3,9,6983
+ci,15,0.21,4,2,9,6983
+cloud technologies,15,0.21,7,5,3,6983
+coding,15,0.21,13,2,0,6983
+compilers,15,0.21,5,5,5,6983
+database internals,15,0.21,8,5,2,6983
+distributed tracing,15,0.21,6,5,4,6983
+dns,15,0.21,8,4,3,6983
+fpga,15,0.21,4,6,5,6983
+fraud detection,15,0.21,1,11,3,6983
+geospatial data,15,0.21,1,14,0,6983
+internal tooling,15,0.21,8,5,2,6983
+llm application development,15,0.21,13,1,1,6983
+messaging systems,15,0.21,5,4,6,6983
+microsoft office,15,0.21,15,0,0,6983
+multi tenant architecture,15,0.21,11,2,2,6983
+mvc,15,0.21,8,4,3,6983
+pgvector,15,0.21,2,7,6,6983
+pinecone,15,0.21,3,3,9,6983
+presentation skills,15,0.21,11,4,0,6983
+quality assurance,15,0.21,11,0,4,6983
+query optimization,15,0.21,9,2,4,6983
+sales engineering,15,0.21,15,0,0,6983
+seo,15,0.21,7,7,1,6983
+service mesh,15,0.21,5,7,3,6983
+siem,15,0.21,4,9,2,6983
+software supply chain security,15,0.21,5,9,1,6983
+source control,15,0.21,11,2,2,6983
+spring framework,15,0.21,9,5,1,6983
+sst,15,0.21,6,6,3,6983
+trino,15,0.21,4,1,10,6983
+web3,15,0.21,8,4,3,6983
+workflow automation,15,0.21,8,7,0,6983
+ai coding assistants,14,0.2,10,2,2,6983
+amazon ecs,14,0.2,3,3,8,6983
+api gateways,14,0.2,7,7,0,6983
+asynchronous communication,14,0.2,14,0,0,6983
+aws api gateway,14,0.2,8,2,4,6983
+codex,14,0.2,5,2,7,6983
+configuration management,14,0.2,7,4,3,6983
+dart,14,0.2,2,7,5,6983
+debezium,14,0.2,2,7,5,6983
+duckdb,14,0.2,0,6,8,6983
+enterprise saas,14,0.2,4,7,3,6983
+ffmpeg,14,0.2,3,7,4,6983
+firebase,14,0.2,2,6,6,6983
+fivetran,14,0.2,3,4,7,6983
+groovy,14,0.2,3,4,7,6983
+heroku,14,0.2,2,3,9,6983
+html css,14,0.2,9,2,3,6983
+ibm mq,14,0.2,5,5,4,6983
+jmeter,14,0.2,7,3,4,6983
+jvm,14,0.2,13,0,1,6983
+kibana,14,0.2,1,6,7,6983
+kubernetes operators,14,0.2,4,9,1,6983
+kvm,14,0.2,4,2,8,6983
+load balancing,14,0.2,5,6,3,6983
+model context protocol mcp,14,0.2,5,6,3,6983
+model serving,14,0.2,6,7,1,6983
+network security,14,0.2,9,3,2,6983
+opentofu,14,0.2,4,2,8,6983
+safe,14,0.2,7,2,5,6983
+slurm,14,0.2,2,7,5,6983
+sonarqube,14,0.2,4,4,6,6983
+t sql,14,0.2,13,0,1,6983
+triton,14,0.2,0,10,4,6983
+trunk based development,14,0.2,3,4,7,6983
+unix,14,0.2,12,1,1,6983
+web crawling,14,0.2,3,11,0,6983
+web scraping,14,0.2,5,6,3,6983
+webgl,14,0.2,4,9,1,6983
+working independently,14,0.2,14,0,0,6983
+access control,13,0.19,10,2,1,6983
+accessibility wcag,13,0.19,8,3,2,6983
+agents,13,0.19,9,2,2,6983
+ai assisted development workflows,13,0.19,13,0,0,6983
+ajax,13,0.19,8,2,3,6983
+amplitude,13,0.19,3,7,3,6983
+analytical skills,13,0.19,12,1,0,6983
+apache arrow,13,0.19,4,4,5,6983
+asp net mvc,13,0.19,8,2,3,6983
+aws cloudwatch,13,0.19,7,6,0,6983
+backend apis,13,0.19,9,3,1,6983
+coaching and mentorship,13,0.19,13,0,0,6983
+computer architecture,13,0.19,6,7,0,6983
+core web vitals,13,0.19,11,2,0,6983
+crewai,13,0.19,0,8,5,6983
+customer empathy,13,0.19,11,0,2,6983
+encryption,13,0.19,8,3,2,6983
+envoy,13,0.19,2,7,4,6983
+etl pipelines,13,0.19,8,4,1,6983
+eventbridge,13,0.19,5,5,3,6983
+express js,13,0.19,9,0,4,6983
+financial systems,13,0.19,4,8,1,6983
+flux,13,0.19,1,1,11,6983
+giving feedback,13,0.19,13,0,0,6983
+j2ee,13,0.19,11,0,2,6983
+llmops,13,0.19,9,4,0,6983
+macos,13,0.19,5,3,5,6983
+micronaut,13,0.19,1,2,10,6983
+microsoft entra id,13,0.19,7,4,2,6983
+ms sql,13,0.19,10,2,1,6983
+objective c,13,0.19,2,6,5,6983
+payment processing,13,0.19,4,9,0,6983
+performance optimisation,13,0.19,9,3,1,6983
+posthog,13,0.19,2,2,9,6983
+regulatory compliance,13,0.19,9,3,1,6983
+relational database design,13,0.19,12,1,0,6983
+remix,13,0.19,6,1,6,6983
+security clearance,13,0.19,5,6,2,6983
+semantic search,13,0.19,4,7,2,6983
+solid principles,13,0.19,10,3,0,6983
+solr,13,0.19,1,2,10,6983
+telemetry,13,0.19,8,3,2,6983
+tensorrt llm,13,0.19,2,5,6,6983
+turborepo,13,0.19,2,4,7,6983
+twilio,13,0.19,2,6,5,6983
+uikit,13,0.19,9,1,3,6983
+wcag,13,0.19,5,7,1,6983
+webassembly,13,0.19,3,6,4,6983
+abac,12,0.17,6,4,2,6983
+ai assisted development tools,12,0.17,10,2,0,6983
+ai ml systems,12,0.17,7,4,1,6983
+amazon redshift,12,0.17,4,2,6,6983
+ambiguity tolerance,12,0.17,12,0,0,6983
+analytical thinking,12,0.17,9,1,2,6983
+apache hudi,12,0.17,2,5,5,6983
+asynchronous processing,12,0.17,8,2,2,6983
+braintrust,12,0.17,0,6,6,6983
+ceph,12,0.17,1,4,7,6983
+change data capture,12,0.17,4,6,2,6983
+change management,12,0.17,8,1,3,6983
+client relationship management,12,0.17,9,1,2,6983
+cloud native applications,12,0.17,9,2,1,6983
+cloud native development,12,0.17,6,3,3,6983
+continuous learning,12,0.17,12,0,0,6983
+cross browser compatibility,12,0.17,11,0,1,6983
+curiosity,12,0.17,11,0,1,6983
+eclipse,12,0.17,5,5,2,6983
+ecommerce,12,0.17,0,12,0,6983
+elk,12,0.17,1,7,4,6983
+end to end ownership,12,0.17,12,0,0,6983
+entity framework core,12,0.17,7,4,1,6983
+entity resolution,12,0.17,3,2,7,6983
+firestore,12,0.17,1,2,9,6983
+fraud prevention,12,0.17,5,4,3,6983
+front end development,12,0.17,5,5,2,6983
+fullstack,12,0.17,4,4,4,6983
+hashicorp vault,12,0.17,1,7,4,6983
+high performance computing,12,0.17,3,8,1,6983
+hiring and coaching,12,0.17,12,0,0,6983
+information retrieval,12,0.17,3,6,3,6983
+internal tools,12,0.17,8,4,0,6983
+kafka streams,12,0.17,2,4,6,6983
+looker,12,0.17,0,5,7,6983
+machine learning infrastructure,12,0.17,5,6,1,6983
+mcp servers,12,0.17,6,6,0,6983
+mocha,12,0.17,1,4,7,6983
+model context protocol,12,0.17,2,8,2,6983
+mqtt,12,0.17,2,3,7,6983
+nccl,12,0.17,2,7,3,6983
+nest js,12,0.17,5,3,4,6983
+net framework,12,0.17,10,1,1,6983
+npm,12,0.17,7,1,4,6983
+postgis,12,0.17,3,8,1,6983
+product development,12,0.17,10,1,1,6983
+product instincts,12,0.17,12,0,0,6983
+product intuition,12,0.17,12,0,0,6983
+profiling,12,0.17,10,0,2,6983
+public cloud platforms,12,0.17,10,2,0,6983
+real time data processing,12,0.17,2,8,2,6983
+release management,12,0.17,12,0,0,6983
+ros,12,0.17,3,8,1,6983
+sbom,12,0.17,3,8,1,6983
+scss,12,0.17,5,1,6,6983
+secure coding practices,12,0.17,10,1,1,6983
+security best practices,12,0.17,8,2,2,6983
+sglang,12,0.17,1,6,5,6983
+statistical analysis,12,0.17,8,3,1,6983
+technical architecture,12,0.17,10,1,1,6983
+tensorrt,12,0.17,1,7,4,6983
+ui development,12,0.17,10,0,2,6983
+unity,12,0.17,4,7,1,6983
+web services,12,0.17,9,1,2,6983
+yocto,12,0.17,5,5,2,6983
+active directory,11,0.16,7,3,1,6983
+amazon dynamodb,11,0.16,4,2,5,6983
+anthropic,11,0.16,0,3,8,6983
+autogen,11,0.16,1,5,5,6983
+aws rds,11,0.16,6,2,3,6983
+benchmarking,11,0.16,4,5,2,6983
+budgeting,11,0.16,10,0,1,6983
+claude,11,0.16,6,3,2,6983
+coaching mentoring,11,0.16,11,0,0,6983
+coding agents,11,0.16,9,0,2,6983
+cross functional communication,11,0.16,11,0,0,6983
+d3,11,0.16,1,6,4,6983
+d3 js,11,0.16,3,6,2,6983
+data integration,11,0.16,6,2,3,6983
+dora metrics,11,0.16,4,6,1,6983
+edge computing,11,0.16,3,7,1,6983
+edi,11,0.16,3,8,0,6983
+feature stores,11,0.16,2,7,2,6983
+gpu programming,11,0.16,2,8,1,6983
+hugging face,11,0.16,5,5,1,6983
+i2c,11,0.16,8,0,3,6983
+infrastructure automation,11,0.16,4,5,2,6983
+internal developer platforms,11,0.16,2,8,1,6983
+itil,11,0.16,7,3,1,6983
+jpa,11,0.16,7,3,1,6983
+k6,11,0.16,1,4,6,6983
+kubeflow,11,0.16,1,3,7,6983
+lightning web components,11,0.16,9,2,0,6983
+linux kernel,11,0.16,4,4,3,6983
+llm agents,11,0.16,10,1,0,6983
+llm integration,11,0.16,9,2,0,6983
+micro frontend architecture,11,0.16,6,5,0,6983
+mssql,11,0.16,6,1,4,6983
+mtls,11,0.16,7,3,1,6983
+multi tenant systems,11,0.16,7,4,0,6983
+n8n,11,0.16,1,7,3,6983
+ngrx,11,0.16,6,0,5,6983
+nix,11,0.16,1,5,5,6983
+oci,11,0.16,2,3,6,6983
+phoenix,11,0.16,4,0,7,6983
+policy as code,11,0.16,3,8,0,6983
+product ownership,11,0.16,11,0,0,6983
+project leadership,11,0.16,10,1,0,6983
+public cloud,11,0.16,8,2,1,6983
+rds,11,0.16,3,0,8,6983
+redpanda,11,0.16,2,3,6,6983
+refactoring,11,0.16,7,1,3,6983
+remote collaboration,11,0.16,8,3,0,6983
+retrieval systems,11,0.16,3,7,1,6983
+scipy,11,0.16,4,5,2,6983
+self direction,11,0.16,11,0,0,6983
+sidekiq,11,0.16,2,4,5,6983
+simd,11,0.16,4,4,3,6983
+simulation,11,0.16,5,6,0,6983
+spa frameworks,11,0.16,2,9,0,6983
+stream processing,11,0.16,5,6,0,6983
+team building,11,0.16,8,3,0,6983
+test automation frameworks,11,0.16,10,1,0,6983
+xunit,11,0.16,4,5,2,6983
+zero trust,11,0.16,1,7,3,6983
+activemq,10,0.14,3,3,4,6983
+api management,10,0.14,6,3,1,6983
+artificial intelligence,10,0.14,4,2,4,6983
+asyncio,10,0.14,6,3,1,6983
+avro,10,0.14,5,2,3,6983
+aws iam,10,0.14,7,2,1,6983
+azure functions,10,0.14,5,4,1,6983
+azure openai,10,0.14,2,4,4,6983
+azure service bus,10,0.14,3,2,5,6983
+b2b saas,10,0.14,2,8,0,6983
+bgp,10,0.14,5,5,0,6983
+bicep,10,0.14,1,4,5,6983
+browserstack,10,0.14,0,8,2,6983
+build systems,10,0.14,3,5,2,6983
+cad,10,0.14,3,6,1,6983
+cockroachdb,10,0.14,3,2,5,6983
+containerisation,10,0.14,7,2,1,6983
+cost optimization,10,0.14,3,6,1,6983
+crossplane,10,0.14,2,3,5,6983
+data driven decision making,10,0.14,9,0,1,6983
+data platforms,10,0.14,5,5,0,6983
+deployment,10,0.14,9,0,1,6983
+developer platforms,10,0.14,0,8,2,6983
+executive communication,10,0.14,10,0,0,6983
+geospatial systems,10,0.14,2,8,0,6983
+hpc,10,0.14,3,6,1,6983
+iec 62304,10,0.14,6,4,0,6983
+independence,10,0.14,10,0,0,6983
+ionic,10,0.14,1,7,2,6983
+jasmine,10,0.14,4,3,3,6983
+jdbc,10,0.14,6,1,3,6983
+kdb,10,0.14,4,3,3,6983
+linux internals,10,0.14,4,6,0,6983
+llm applications,10,0.14,5,4,1,6983
+loki,10,0.14,3,3,4,6983
+manual testing,10,0.14,8,0,2,6983
+mapbox,10,0.14,2,4,4,6983
+memcached,10,0.14,1,1,8,6983
+microsoft 365,10,0.14,6,2,2,6983
+mobile application development,10,0.14,1,5,4,6983
+opa,10,0.14,0,6,4,6983
+openrtb,10,0.14,3,5,2,6983
+owasp,10,0.14,7,3,0,6983
+palantir foundry,10,0.14,4,6,0,6983
+performance analysis,10,0.14,7,1,2,6983
+production systems operations,10,0.14,10,0,0,6983
+puppet,10,0.14,1,1,8,6983
+regulated industries,10,0.14,1,9,0,6983
+rest assured,10,0.14,1,2,7,6983
+role based access control,10,0.14,6,3,1,6983
+rtos,10,0.14,6,2,2,6983
+sandboxing,10,0.14,2,7,1,6983
+secure software development,10,0.14,9,1,0,6983
+serverless architecture,10,0.14,4,5,1,6983
+sip,10,0.14,2,8,0,6983
+soc2,10,0.14,3,6,1,6983
+streamlit,10,0.14,0,6,4,6983
+travel,10,0.14,9,1,0,6983
+unix linux,10,0.14,7,3,0,6983
+web performance optimization,10,0.14,7,3,0,6983

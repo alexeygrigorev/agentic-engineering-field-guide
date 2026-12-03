@@ -1,0 +1,27 @@
+{
+  "repo": "alexeygrigorev/research-dump",
+  "commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+  "commit_date": "2026-11-28T11:27:24+01:00",
+  "license_note": "Files are fetched from the author's public research-dump repository at the commit above and used unmodified.",
+  "files": {
+    "agentic-engineering-field-guide/scripts/extract_jobs.py": "8703c7a110532c03752dfd4697cdf4d4d0a6875d9f424d24bacdc786e67c169a",
+    "agentic-engineering-field-guide/scripts/check_extraction.py": "9a4b435e8682f5b7dc4c6ae9f368be5c7f3c4d46fbead91cd1f8025e91a65c09",
+    "agentic-engineering-field-guide/scripts/report_jobs.py": "6220cf3e3c9b480405d5a3fcfe29bedb9282a79f868b6d485e048857610f7cf4",
+    "agentic-engineering-field-guide/scripts/extract_regions.py": "18b470b16de439b6351c4b8499c4307d29c24e3daec602439d8d995e56b10424",
+    "agentic-engineering-field-guide/data/historical/scripts/regions.py": "4354397068206bd64ecf81c1e2c93ccd9811b4e8bbdf5a0b52eb7d280b0c7630",
+    "agentic-engineering-field-guide/data/historical/scripts/roles.py": "5c6c2a9b0b1e004fb6d3babb9cdef302038d803f2a062346c1cfac5ed82a7670",
+    "agentic-engineering-field-guide/data/historical/extracted/schema.json": "c82333208eb6f780c59b505acce4a02802f09b3921d7d5af4b034038dfc86256",
+    "agentic-engineering-field-guide/data/historical/extracted/SCHEMA.md": "f204a222ea79288640eb63f393957d7e8e126bc664b25bfabc4dc74288131e0d",
+    "agentic-engineering-field-guide/data/live/extracted/vacancies.jsonl.gz": "ccb121d9e78653bd9983e32dc9490e250abff235933cb3b6432148aab52aaa49",
+    "agentic-engineering-field-guide/reports/input-manifest.json": "c46a011b884c66e59e66b8e8654c71d337dfcb3ffb044faa56a1550daab94160",
+    "agentic-engineering-field-guide/reports/run-summary-2026-11-25.json": "954042f9b24263066b6ac24be16e6c4b266f3c672388d311bef31c63a6a1abef"
+  },
+  "release": {
+    "name": "jobs-v2-builtin-live-2026-11",
+    "extraction": "agentic-engineering-field-guide/data/live/extracted/vacancies.jsonl.gz",
+    "snapshots": {
+      "2026-11-14": "59126d538145ec21faed82bc648cbd5536048de3",
+      "2026-11-25": "79ec4c08d849cfd9320dbb5438b74bcf223f7353"
+    }
+  }
+}
