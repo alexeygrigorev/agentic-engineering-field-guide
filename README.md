@@ -1,35 +1,19 @@
 # Agentic Engineering Field Guide
 
-I measured how often software job postings mention AI development tools. In late 2025, 16.4% of postings mentioned them. By autumn 2026, the share was 41.7%.
+I use agentic engineering to describe how software engineers build software with coding agents. I describe how my work changed over the past year and analyze what employers put in job descriptions.
 
-[Job market trends](role/02-trends.md)
+In the archived postings I analyzed, mentions of AI development tools grew from 16.3% in late 2025 to 42.1% in autumn 2026. The autumn archive has only 197 analyzed postings. [Hiring trends and the Built In cross-check](trends/01-ai-tools-over-time.md)
 
-Here I look at AI as a tool software engineers use in their daily work. I cover roles focused on building AI systems in the [AI Engineering Field Guide](https://github.com/alexeygrigorev/ai-engineering-field-guide).
+## Software Engineering in 2026
 
-## The Role
+I look at the workflow first, then at the job descriptions.
 
-I explain what counts as an AI development tool in the role overview.
+- [How my workflow changed](practice/). From long-running prompts to specifications, independent review, and verification in production.
+- [What employers mention in job postings](trends/01-ai-tools-over-time.md). AI used to develop software and AI used in the product.
+- [Skills and tools in the fuller sample](trends/03-tools-and-skills.md). Software engineering titles, named coding tools, and other commonly mentioned skills.
 
-- [Role overview](role/)
-- [Skills and tools](role/01-skills.md)
-- [Job market trends](role/02-trends.md)
+I discuss both kinds of work in [Trends in AI Engineering](https://aishippingblog.com/p/trends-in-ai-engineering) and [Trends in Agentic Engineering](https://aishippingblog.com/p/trends-in-agentic-engineering).
 
-## Job Market Data
+## Data
 
-See the [data and methodology](job-market/) for the source counts and extraction rules. Browse the [published monthly snapshots](data/live/data/scrapes/) by collection date.
-
-## Interview Preparation
-
-[Interview process](interview/)
-
-## Learning Paths
-
-[Learning paths](learning-paths/)
-
-## Portfolio
-
-[Portfolio guide](portfolio/)
-
-## [Awesome Agentic Engineering](awesome.md)
-
-## [Webinars](webinars/)
+[Data inventory](data/) · [Job-market methodology](job-market/) · [Live Built In snapshots](data/live/data/scrapes/)
