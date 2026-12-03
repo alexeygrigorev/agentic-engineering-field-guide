@@ -1,0 +1,140 @@
+{
+  "name": "jobs-v2-analysis-2026-11",
+  "provenance": {
+    "pinned_repo": "alexeygrigorev/research-dump",
+    "pinned_commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+    "components": [
+      "jobs-v2-historical-2026-11-15",
+      "jobs-v2-builtin-live-2026-11"
+    ],
+    "dedup": "pinned report_jobs.dedup across both components (job ID, normalized URL, company+title+locations)",
+    "windows": "pinned report_jobs.WINDOWS on original_posted_date"
+  },
+  "validation": {
+    "component_releases": {
+      "jobs-v2-historical-2026-11-15": {
+        "rows": 11292,
+        "summary_sha256": "2bbe2e74312ba24877df4906f1de8ac872bdc5f1e3d76dad9b0613ea038e4ae9"
+      },
+      "jobs-v2-builtin-live-2026-11": {
+        "rows": 7094,
+        "summary_sha256": "1d3592057c11c503270c0f0812bdafd7e7ff8cebe754370ea17341d0d4b8d98f"
+      },
+      "jobs-v2-historical-backfill-2026-07-09": {
+        "rows": 1673,
+        "summary_sha256": "9410b04b5bb6181ad837b966933111d3c5e7e1f841564da5044ec09d9b4bd413"
+      }
+    },
+    "note": "rows are validated and re-grounded in their component releases; this release only links and aggregates them"
+  },
+  "counts": {
+    "rows": 18386,
+    "unique_vacancies": 17625,
+    "repost_rows_in_cohort": 761,
+    "prior_rows_used_for_dedup": 0,
+    "rows_by_dataset": {
+      "historical": 11292,
+      "live:2026-11-14": 6215,
+      "live:2026-11-25": 879
+    },
+    "skill_mentions": 276378,
+    "ai_mentions": 26907,
+    "undated_unique_vacancies": 48
+  },
+  "thresholds": {
+    "skills_min_vacancies": 10,
+    "ai_mentions_min_vacancies": 3
+  },
+  "windows": [
+    {
+      "window": "P1",
+      "start": "2025-11-01",
+      "end": "2025-12-31",
+      "vacancies_n": 1616,
+      "extracted_n": 1598,
+      "reposts_removed_original_window": 125,
+      "ai_any_n": 818,
+      "ai_any_pct": 51.19,
+      "ai_developer_tool_n": 262,
+      "ai_developer_tool_pct": 16.4
+    },
+    {
+      "window": "P2",
+      "start": "2026-03-01",
+      "end": "2026-05-31",
+      "vacancies_n": 1755,
+      "extracted_n": 1733,
+      "reposts_removed_original_window": 108,
+      "ai_any_n": 1038,
+      "ai_any_pct": 59.9,
+      "ai_developer_tool_n": 478,
+      "ai_developer_tool_pct": 27.58
+    },
+    {
+      "window": "P3",
+      "start": "2026-10-01",
+      "end": "2026-11-30",
+      "vacancies_n": 3687,
+      "extracted_n": 3670,
+      "reposts_removed_original_window": 76,
+      "ai_any_n": 2813,
+      "ai_any_pct": 76.65,
+      "ai_developer_tool_n": 1532,
+      "ai_developer_tool_pct": 41.74
+    }
+  ],
+  "backfill_sensitivity": {
+    "release": "jobs-v2-historical-backfill-2026-07-09",
+    "rows": 1673,
+    "unique_vacancies": 19274,
+    "windows": [
+      {
+        "window": "P1",
+        "start": "2025-11-01",
+        "end": "2025-12-31",
+        "vacancies_n": 1653,
+        "extracted_n": 1635,
+        "reposts_removed_original_window": 125,
+        "ai_any_n": 840,
+        "ai_any_pct": 51.38,
+        "ai_developer_tool_n": 272,
+        "ai_developer_tool_pct": 16.64
+      },
+      {
+        "window": "P2",
+        "start": "2026-03-01",
+        "end": "2026-05-31",
+        "vacancies_n": 2048,
+        "extracted_n": 2026,
+        "reposts_removed_original_window": 108,
+        "ai_any_n": 1246,
+        "ai_any_pct": 61.5,
+        "ai_developer_tool_n": 596,
+        "ai_developer_tool_pct": 29.42
+      },
+      {
+        "window": "P3",
+        "start": "2026-10-01",
+        "end": "2026-11-30",
+        "vacancies_n": 3685,
+        "extracted_n": 3668,
+        "reposts_removed_original_window": 76,
+        "ai_any_n": 2813,
+        "ai_any_pct": 76.69,
+        "ai_developer_tool_n": 1532,
+        "ai_developer_tool_pct": 41.77
+      }
+    ]
+  },
+  "files": {
+    "aggregates/ai_mentions.csv": "404690ce9d58d6cccb16ab8a2a17c3ac36b41999ae6d308a4ac8465f347600ba",
+    "aggregates/ai_tool_groups.csv": "543579f28e106787ee67115350b6a48ebb5d6cee4dad59683a21e69e909305fa",
+    "aggregates/breakdowns.csv": "f61eaf1ee931c7cfd15f3c1c069957bf47d088811bf233b06d09df8469dd1edc",
+    "aggregates/cohorts.csv": "6f5d82c1444a84b6f61e23c7db983a9a5bb6afc87af3481caa43cb1743970aa1",
+    "aggregates/salary.csv": "190beb9acb5f0d822b5cf4324055e2e4a3c13ae0e16db0aab3bb70280c6d73f0",
+    "aggregates/skills.csv": "107d83722a2d7bb12a0dd879ef620f918de3481b1c06a0a7709d37bcd26d24a5",
+    "aggregates/windows.csv": "3038b821956ecb0006a5dd6f793ee7dfa072b05567669dcdc5e821e1e98714d9",
+    "aggregates/windows_tool_groups.csv": "b0ce783e3053af39f8e45f6adc05d62b524a0d259390d1af0a2c7f82fccbabc8",
+    "links.csv.gz": "677b68d7e53ff5394493c7e7d8487f67e9aff71752cf66c343abb28ce51407ae"
+  }
+}

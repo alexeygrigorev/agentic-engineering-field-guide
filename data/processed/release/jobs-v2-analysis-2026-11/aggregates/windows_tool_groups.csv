@@ -1,0 +1,28 @@
+window,tool_group,any_context_n,any_context_pct,developer_tool_n,developer_tool_pct,denominator
+P1,Claude Code,15,0.94,15,0.94,1598
+P1,Cursor,32,2.0,31,1.94,1598
+P1,GitHub Copilot / Copilot,37,2.32,37,2.32,1598
+P1,Claude (any),31,1.94,27,1.69,1598
+P1,Agentic / AI agents,76,4.76,10,0.63,1598
+P1,AI coding / assisted dev,68,4.26,60,3.75,1598
+P1,LLM / LLMs,142,8.89,31,1.94,1598
+P1,Codex / Windsurf / Devin,10,0.63,10,0.63,1598
+P1,MCP,13,0.81,5,0.31,1598
+P2,Claude Code,52,3.0,52,3.0,1733
+P2,Cursor,47,2.71,47,2.71,1733
+P2,GitHub Copilot / Copilot,63,3.64,63,3.64,1733
+P2,Claude (any),84,4.85,81,4.67,1733
+P2,Agentic / AI agents,158,9.12,63,3.64,1733
+P2,AI coding / assisted dev,145,8.37,136,7.85,1733
+P2,LLM / LLMs,182,10.5,58,3.35,1733
+P2,Codex / Windsurf / Devin,28,1.62,28,1.62,1733
+P2,MCP,9,0.52,8,0.46,1733
+P3,Claude Code,253,6.89,239,6.51,3670
+P3,Cursor,179,4.88,167,4.55,3670
+P3,GitHub Copilot / Copilot,157,4.28,151,4.11,3670
+P3,Claude (any),354,9.65,325,8.86,3670
+P3,Agentic / AI agents,737,20.08,349,9.51,3670
+P3,AI coding / assisted dev,657,17.9,628,17.11,3670
+P3,LLM / LLMs,598,16.29,113,3.08,3670
+P3,Codex / Windsurf / Devin,106,2.89,91,2.48,3670
+P3,MCP,100,2.72,50,1.36,3670

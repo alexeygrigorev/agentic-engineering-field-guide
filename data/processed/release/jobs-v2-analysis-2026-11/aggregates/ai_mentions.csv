@@ -1,0 +1,438 @@
+name,vacancies_n,share_pct,developer_tool_n,product_work_n,general_n,denominator
+ai,5747,32.82,1408,3587,1433,17509
+machine learning,2256,12.88,171,1754,365,17509
+llm,1482,8.46,336,1128,40,17509
+artificial intelligence,746,4.26,40,415,295,17509
+ai agents,726,4.15,166,547,17,17509
+generative ai,615,3.51,147,421,55,17509
+ai ml,601,3.43,72,473,63,17509
+claude code,531,3.03,513,18,0,17509
+cursor,515,2.94,499,15,1,17509
+llms,421,2.4,115,288,26,17509
+agentic ai,391,2.23,106,259,27,17509
+genai,378,2.16,127,219,36,17509
+github copilot,356,2.03,352,4,0,17509
+ai tools,329,1.88,296,8,32,17509
+rag,329,1.88,63,265,1,17509
+claude,269,1.54,222,43,5,17509
+ai assisted development,220,1.26,217,5,0,17509
+ai assisted development tools,201,1.15,201,0,0,17509
+ml,189,1.08,13,162,15,17509
+openai,184,1.05,78,105,1,17509
+ai coding tools,172,0.98,171,1,0,17509
+codex,154,0.88,151,3,0,17509
+large language models,153,0.87,31,119,3,17509
+mcp,145,0.83,82,62,1,17509
+responsible ai,145,0.83,68,25,52,17509
+computer vision,134,0.77,1,123,10,17509
+copilot,129,0.74,123,5,1,17509
+ai coding assistants,127,0.73,125,2,0,17509
+chatgpt,125,0.71,99,12,14,17509
+ai coding agents,119,0.68,116,3,0,17509
+prompt engineering,119,0.68,59,57,3,17509
+ai native,115,0.66,18,51,46,17509
+agentic workflows,113,0.65,39,73,1,17509
+mlops,104,0.59,59,42,3,17509
+langchain,101,0.58,66,35,0,17509
+anthropic,93,0.53,39,53,1,17509
+gemini,90,0.51,55,31,4,17509
+ai tooling,86,0.49,80,6,0,17509
+agents,80,0.46,11,69,0,17509
+ai assisted software development tools,74,0.42,74,0,0,17509
+deep learning,73,0.42,4,64,5,17509
+agentic systems,64,0.37,8,55,1,17509
+windsurf,63,0.36,63,0,0,17509
+nlp,60,0.34,6,51,3,17509
+coding agents,58,0.33,58,1,0,17509
+llm apis,57,0.33,27,29,1,17509
+conversational ai,55,0.31,0,54,1,17509
+rlhf,55,0.31,2,51,2,17509
+natural language processing,51,0.29,9,40,3,17509
+retrieval augmented generation,49,0.28,8,40,1,17509
+reinforcement learning,48,0.27,1,45,2,17509
+langgraph,47,0.27,31,16,0,17509
+vector databases,47,0.27,15,31,1,17509
+ai assisted engineering,46,0.26,46,0,0,17509
+large language models llms,45,0.26,12,31,2,17509
+aws bedrock,44,0.25,23,21,0,17509
+embeddings,40,0.23,3,35,2,17509
+azure openai,37,0.21,14,22,1,17509
+ai assisted engineering tools,34,0.19,34,0,0,17509
+ai based coding tools,34,0.19,34,0,0,17509
+artificial intelligence ai,34,0.19,5,12,21,17509
+ml ai,33,0.19,2,29,2,17509
+agentic development,32,0.18,32,0,0,17509
+gen ai,32,0.18,11,17,4,17509
+large language model,32,0.18,4,26,2,17509
+vertex ai,32,0.18,12,20,0,17509
+ai powered,31,0.18,1,27,3,17509
+ai powered tools,31,0.18,20,7,5,17509
+mcp servers,31,0.18,23,8,0,17509
+ai development tools,30,0.17,30,0,0,17509
+ai infrastructure,30,0.17,7,20,3,17509
+ai models,30,0.17,2,28,0,17509
+data science,29,0.17,1,24,4,17509
+voice ai,29,0.17,0,28,1,17509
+ai assisted tools,27,0.15,17,0,10,17509
+model context protocol mcp,27,0.15,10,17,0,17509
+ai coding assist tools,26,0.15,26,0,0,17509
+fine tuning,26,0.15,7,19,0,17509
+openai codex,26,0.15,11,15,0,17509
+agentic coding tools,25,0.14,24,1,0,17509
+ai agent,24,0.14,3,21,0,17509
+autonomy,24,0.14,0,23,1,17509
+ai assisted coding tools,23,0.13,22,1,0,17509
+ai llm,23,0.13,3,16,4,17509
+retrieval augmented generation rag,23,0.13,5,17,1,17509
+agentic coding,22,0.13,21,1,0,17509
+amazon bedrock,22,0.13,6,16,0,17509
+devin,22,0.13,21,1,0,17509
+ai assistants,21,0.12,10,10,1,17509
+ai assisted software development,21,0.12,21,0,0,17509
+ai generated code,21,0.12,15,5,1,17509
+agent frameworks,20,0.11,4,16,0,17509
+ai assisted workflows,20,0.11,17,3,0,17509
+applied ai,20,0.11,2,16,2,17509
+llm as judge,20,0.11,5,15,0,17509
+llmops,20,0.11,12,8,0,17509
+ai powered development tools,19,0.11,19,0,0,17509
+model context protocol,18,0.1,3,15,0,17509
+ai assisted coding,17,0.1,17,0,0,17509
+ai platform,17,0.1,3,13,1,17509
+ai safety,17,0.1,0,10,7,17509
+foundation models,17,0.1,1,14,2,17509
+openai api,17,0.1,11,6,0,17509
+agentic ai coding tools,16,0.09,16,0,0,17509
+ai systems,16,0.09,7,9,0,17509
+embodied ai,16,0.09,0,15,1,17509
+google gemini,16,0.09,6,10,0,17509
+hugging face,16,0.09,10,6,0,17509
+interactive ai tooling,16,0.09,16,0,0,17509
+langfuse,16,0.09,13,3,0,17509
+vector search,16,0.09,2,14,0,17509
+agentic frameworks,15,0.09,7,7,1,17509
+ai governance,15,0.09,3,9,3,17509
+ai powered features,15,0.09,0,15,0,17509
+autonomous agents,15,0.09,4,11,0,17509
+gpt,15,0.09,5,9,1,17509
+pytorch,15,0.09,6,8,1,17509
+agentic engineering,14,0.08,14,0,0,17509
+ai native development,14,0.08,13,0,1,17509
+aiops,14,0.08,5,9,0,17509
+cursor ai,14,0.08,14,0,0,17509
+openai apis,14,0.08,9,5,0,17509
+agentforce,13,0.07,1,11,1,17509
+ai ml infrastructure,13,0.07,4,9,0,17509
+semantic search,13,0.07,0,13,0,17509
+tensorflow,13,0.07,6,6,1,17509
+agentic,12,0.07,0,12,0,17509
+ai apis,12,0.07,2,10,0,17509
+ai assisted engineering practices,12,0.07,12,0,0,17509
+human in the loop,12,0.07,7,4,1,17509
+ml models,12,0.07,0,12,0,17509
+agent orchestration,11,0.06,4,7,0,17509
+ai assisted code review,11,0.06,11,0,0,17509
+ai engineering,11,0.06,4,5,2,17509
+ai powered workflows,11,0.06,1,10,0,17509
+ai sdk,11,0.06,6,5,0,17509
+ai search,11,0.06,0,10,1,17509
+ai technologies,11,0.06,1,5,5,17509
+bedrock,11,0.06,5,6,0,17509
+glean,11,0.06,11,0,0,17509
+gpt 4,11,0.06,2,9,0,17509
+mcp model context protocol,11,0.06,3,8,0,17509
+agentic ai systems,10,0.06,1,9,0,17509
+ai assistant,10,0.06,0,10,0,17509
+ai driven personalization,10,0.06,0,10,0,17509
+ai enabled,10,0.06,0,9,1,17509
+ai ml systems,10,0.06,1,9,0,17509
+ai powered developer tools,10,0.06,10,0,0,17509
+ai workflows,10,0.06,5,5,0,17509
+clinical ai,10,0.06,0,10,1,17509
+llm agents,10,0.06,4,7,0,17509
+microsoft copilot,10,0.06,6,4,0,17509
+multi agent systems,10,0.06,3,7,0,17509
+agentic ai workflows,9,0.05,6,3,0,17509
+ai augmented development,9,0.05,9,0,0,17509
+ai developer tools,9,0.05,9,0,0,17509
+ai native engineering,9,0.05,7,1,1,17509
+cline,9,0.05,9,0,0,17509
+crewai,9,0.05,7,2,0,17509
+langsmith,9,0.05,8,1,0,17509
+large language model llm,9,0.05,0,9,0,17509
+llm evaluation,9,0.05,2,7,0,17509
+mistral,9,0.05,3,6,0,17509
+neural networks,9,0.05,1,8,0,17509
+prompt injection,9,0.05,2,7,0,17509
+vertex,9,0.05,3,6,0,17509
+ai assisted tooling,8,0.05,8,0,0,17509
+ai frameworks,8,0.05,5,2,1,17509
+ai inference,8,0.05,0,8,0,17509
+ai llms,8,0.05,6,2,1,17509
+ai ml frameworks,8,0.05,6,2,0,17509
+ai ml models,8,0.05,0,8,0,17509
+ai native platform,8,0.05,0,5,3,17509
+ai powered applications,8,0.05,0,8,0,17509
+ai products,8,0.05,0,8,0,17509
+anthropic claude,8,0.05,3,5,0,17509
+autonomous driving,8,0.05,0,8,0,17509
+ethical ai,8,0.05,1,2,5,17509
+ia,8,0.05,3,5,0,17509
+kiro,8,0.05,8,0,0,17509
+llama,8,0.05,3,5,0,17509
+llamaindex,8,0.05,4,4,0,17509
+mastra,8,0.05,6,2,0,17509
+agentic applications,7,0.04,0,7,0,17509
+agentic development tools,7,0.04,7,0,0,17509
+ai assisted development workflows,7,0.04,7,0,0,17509
+ai driven workflows,7,0.04,2,5,0,17509
+ai first,7,0.04,1,2,4,17509
+ai first mindset,7,0.04,2,0,5,17509
+ai gateway,7,0.04,0,7,0,17509
+ai interview intelligence platform,7,0.04,1,0,6,17509
+autogen,7,0.04,6,1,0,17509
+automation,7,0.04,1,2,4,17509
+brighthire,7,0.04,4,0,3,17509
+generative ai tools,7,0.04,6,0,1,17509
+google vertex ai,7,0.04,4,3,0,17509
+inference,7,0.04,0,7,0,17509
+librechat,7,0.04,7,0,0,17509
+llm inference,7,0.04,0,7,0,17509
+llm orchestration,7,0.04,2,5,0,17509
+opencode,7,0.04,7,0,0,17509
+openrouter,7,0.04,7,0,0,17509
+physical ai,7,0.04,0,7,0,17509
+agentic commerce,6,0.03,0,6,0,17509
+agentic tooling,6,0.03,6,0,0,17509
+ai assisted,6,0.03,4,2,0,17509
+ai assisted test generation,6,0.03,5,1,0,17509
+ai driven solutions,6,0.03,2,3,1,17509
+ai orchestration,6,0.03,1,5,0,17509
+ai platforms,6,0.03,0,5,1,17509
+amazon sagemaker,6,0.03,2,4,0,17509
+autonomous vehicles,6,0.03,0,6,0,17509
+azure ai,6,0.03,0,6,0,17509
+diffusion models,6,0.03,1,5,0,17509
+frontier ai,6,0.03,1,4,1,17509
+google adk,6,0.03,5,1,0,17509
+inteligência artificial,6,0.03,2,4,0,17509
+knowledge graphs,6,0.03,1,5,0,17509
+llm based agents,6,0.03,3,3,0,17509
+lora,6,0.03,1,5,0,17509
+ml infrastructure,6,0.03,2,4,0,17509
+ml ops,6,0.03,3,3,0,17509
+multimodal ai,6,0.03,0,6,0,17509
+pinecone,6,0.03,3,3,0,17509
+sagemaker,6,0.03,5,1,0,17509
+synthetic data generation,6,0.03,0,6,0,17509
+vercel ai sdk,6,0.03,3,3,0,17509
+agent workflows,5,0.03,0,5,0,17509
+agentic coding workflows,5,0.03,5,0,0,17509
+ai capabilities,5,0.03,0,2,3,17509
+ai driven automation,5,0.03,1,3,1,17509
+ai driven development,5,0.03,5,0,0,17509
+ai driven tools,5,0.03,2,3,0,17509
+ai integration,5,0.03,2,1,2,17509
+ai language models,5,0.03,0,5,0,17509
+ai observability,5,0.03,1,4,0,17509
+ai powered platform,5,0.03,0,5,0,17509
+ai powered products,5,0.03,0,5,0,17509
+ai productivity tools,5,0.03,5,0,0,17509
+ai research,5,0.03,0,3,2,17509
+ai technology,5,0.03,1,2,2,17509
+ai workloads,5,0.03,0,4,1,17509
+anomaly detection,5,0.03,0,5,0,17509
+azure ml,5,0.03,1,4,0,17509
+chatbots,5,0.03,0,5,0,17509
+claude agent sdk,5,0.03,4,1,0,17509
+cohere,5,0.03,3,2,0,17509
+context engineering,5,0.03,3,2,0,17509
+edge ai,5,0.03,1,4,0,17509
+embedding models,5,0.03,0,5,0,17509
+foundation model,5,0.03,0,5,0,17509
+frontier models,5,0.03,1,4,0,17509
+generative models,5,0.03,0,5,0,17509
+google,5,0.03,2,3,0,17509
+gpt 4o,5,0.03,0,5,0,17509
+haloai,5,0.03,0,5,0,17509
+intelligent agents,5,0.03,0,5,0,17509
+llm applications,5,0.03,2,3,0,17509
+llm as a judge,5,0.03,1,4,0,17509
+mlflow,5,0.03,3,2,0,17509
+multimodal models,5,0.03,0,5,0,17509
+ocr,5,0.03,1,4,0,17509
+predictive models,5,0.03,0,5,0,17509
+snowflake cortex,5,0.03,2,3,0,17509
+transformers,5,0.03,2,3,0,17509
+vlm,5,0.03,0,5,0,17509
+agent systems,4,0.02,0,4,0,17509
+agentes,4,0.02,0,4,0,17509
+agentic ai tools,4,0.02,4,0,0,17509
+agentic development workflows,4,0.02,4,0,0,17509
+agentic platform,4,0.02,1,3,0,17509
+agentic technologies,4,0.02,2,2,0,17509
+agentic tools,4,0.02,3,1,0,17509
+agentic workflow,4,0.02,2,2,0,17509
+agi,4,0.02,0,3,1,17509
+ai accelerators,4,0.02,0,4,0,17509
+ai adoption,4,0.02,1,1,2,17509
+ai and machine learning,4,0.02,1,3,0,17509
+ai and ml,4,0.02,0,3,1,17509
+ai applications,4,0.02,1,3,0,17509
+ai assisted testing,4,0.02,4,0,0,17509
+ai based tools,4,0.02,4,0,0,17509
+ai coding,4,0.02,4,0,0,17509
+ai copilots,4,0.02,1,3,0,17509
+ai design tools,4,0.02,3,1,0,17509
+ai developer tooling,4,0.02,4,0,0,17509
+ai driven testing,4,0.02,4,0,0,17509
+ai driven tooling,4,0.02,3,1,0,17509
+ai enabled applications,4,0.02,0,4,0,17509
+ai enabled features,4,0.02,0,4,0,17509
+ai enabled workflows,4,0.02,2,2,0,17509
+ai evaluation,4,0.02,0,4,0,17509
+ai features,4,0.02,0,4,0,17509
+ai fluency,4,0.02,1,0,3,17509
+ai generated,4,0.02,2,2,0,17509
+ai machine learning,4,0.02,0,4,0,17509
+ai ml apis,4,0.02,1,3,0,17509
+ai ml pipelines,4,0.02,0,3,1,17509
+ai ml technologies,4,0.02,1,1,2,17509
+ai ml workloads,4,0.02,1,3,0,17509
+ai ops,4,0.02,0,4,0,17509
+ai orchestration frameworks,4,0.02,0,4,0,17509
+ai powered automation,4,0.02,0,4,0,17509
+ai powered coding assistants,4,0.02,4,0,0,17509
+ai powered solutions,4,0.02,0,4,0,17509
+ai services,4,0.02,0,4,0,17509
+ai tools and agents,4,0.02,4,0,0,17509
+ai training,4,0.02,0,4,0,17509
+aip,4,0.02,2,2,0,17509
+anthropic api,4,0.02,2,2,0,17509
+aws sagemaker,4,0.02,0,4,0,17509
+azure ai foundry,4,0.02,0,4,0,17509
+azure ai search,4,0.02,1,3,0,17509
+azure ai services,4,0.02,0,4,0,17509
+brazeai,4,0.02,0,4,0,17509
+chatbot,4,0.02,0,4,0,17509
+classic ml,4,0.02,0,4,0,17509
+evals,4,0.02,1,3,0,17509
+gpt codex,4,0.02,4,0,0,17509
+gpu,4,0.02,0,4,0,17509
+graphrag,4,0.02,0,4,0,17509
+huggingface,4,0.02,1,3,0,17509
+intelligent automation,4,0.02,1,3,0,17509
+kubeflow,4,0.02,3,1,0,17509
+llm api,4,0.02,2,2,0,17509
+lovable,4,0.02,4,0,0,17509
+microsoft copilot studio,4,0.02,2,2,0,17509
+ml inference,4,0.02,0,4,0,17509
+model serving,4,0.02,1,3,0,17509
+multi agent workflows,4,0.02,3,1,0,17509
+perplexity,4,0.02,3,1,0,17509
+predictive analytics,4,0.02,0,4,0,17509
+prompt design,4,0.02,2,1,1,17509
+pydanticai,4,0.02,3,1,0,17509
+rag retrieval augmented generation,4,0.02,2,2,0,17509
+responsible ai use,4,0.02,2,0,2,17509
+retrieval,4,0.02,0,3,1,17509
+tabnine,4,0.02,4,0,0,17509
+vision language models,4,0.02,0,4,0,17509
+a2a,3,0.02,2,1,0,17509
+adversarial ml,3,0.02,0,3,0,17509
+agent evaluation,3,0.02,2,1,0,17509
+agentic automation,3,0.02,1,2,0,17509
+agentic infrastructure,3,0.02,0,3,0,17509
+ai agent frameworks,3,0.02,0,2,1,17509
+ai agentic frameworks,3,0.02,0,3,0,17509
+ai agentic systems,3,0.02,0,3,0,17509
+ai assisted code generation,3,0.02,3,0,0,17509
+ai assisted code review refactoring,3,0.02,3,0,0,17509
+ai assisted developer tools,3,0.02,3,0,0,17509
+ai assisted development tooling,3,0.02,3,0,0,17509
+ai augmented engineering,3,0.02,3,0,0,17509
+ai augmented software development,3,0.02,3,0,0,17509
+ai based coding tools and ide copilots,3,0.02,3,0,0,17509
+ai builder,3,0.02,1,2,0,17509
+ai code assistants,3,0.02,3,0,0,17509
+ai code generation,3,0.02,3,0,0,17509
+ai coding assistants and agents,3,0.02,3,0,0,17509
+ai copilot,3,0.02,1,2,0,17509
+ai development,3,0.02,0,1,2,17509
+ai driven,3,0.02,0,3,0,17509
+ai enabled products,3,0.02,0,3,0,17509
+ai enabled services,3,0.02,0,3,0,17509
+ai enabled solutions,3,0.02,0,3,0,17509
+ai enabled tools,3,0.02,2,0,1,17509
+ai enablement,3,0.02,1,2,0,17509
+ai evaluations,3,0.02,1,2,0,17509
+ai first development,3,0.02,3,0,0,17509
+ai generated output,3,0.02,2,1,0,17509
+ai labs,3,0.02,0,3,0,17509
+ai llm based tools,3,0.02,3,0,0,17509
+ai llm infrastructure,3,0.02,1,2,0,17509
+ai ml platforms,3,0.02,0,3,0,17509
+ai ml services and frameworks,3,0.02,1,2,0,17509
+ai music,3,0.02,0,1,2,17509
+ai native engineering practices,3,0.02,3,0,0,17509
+ai native products,3,0.02,0,3,1,17509
+ai native web,3,0.02,0,1,2,17509
+ai native workflows,3,0.02,1,2,0,17509
+ai notetaker,3,0.02,0,0,3,17509
+ai powered agents,3,0.02,0,3,0,17509
+ai powered issue resolution,3,0.02,0,3,0,17509
+ai solutions,3,0.02,0,3,0,17509
+ai systems and tools,3,0.02,3,0,0,17509
+ai transformation,3,0.02,0,2,1,17509
+ai voice agents,3,0.02,0,3,0,17509
+ai voice models,3,0.02,0,3,0,17509
+amazon bedrock agentcore,3,0.02,1,2,0,17509
+amazon codewhisperer,3,0.02,3,0,0,17509
+amazon lex,3,0.02,0,2,1,17509
+anthropic claude api,3,0.02,1,2,0,17509
+applied ml,3,0.02,0,1,2,17509
+artificial intelligence and machine learning,3,0.02,0,2,1,17509
+aws,3,0.02,0,3,0,17509
+azure document intelligence,3,0.02,0,3,0,17509
+bert,3,0.02,1,2,0,17509
+chatgpt codex,3,0.02,3,0,0,17509
+claude cli,3,0.02,3,0,0,17509
+claudecode,3,0.02,3,0,0,17509
+code generation,3,0.02,2,1,0,17509
+coding agent,3,0.02,0,3,0,17509
+copilot studio,3,0.02,1,2,0,17509
+deep generative models,3,0.02,0,3,0,17509
+enterprise ai,3,0.02,0,3,0,17509
+gemini cli,3,0.02,3,0,0,17509
+gitlab duo,3,0.02,1,2,0,17509
+google ai,3,0.02,2,0,1,17509
+greptile,3,0.02,3,0,0,17509
+ide copilots,3,0.02,3,0,0,17509
+large language model apis,3,0.02,2,1,0,17509
+litellm,3,0.02,1,2,0,17509
+llm fine tuning,3,0.02,0,3,0,17509
+llm powered applications,3,0.02,0,3,0,17509
+machine learning engineering,3,0.02,0,2,1,17509
+mcp server,3,0.02,0,3,0,17509
+metaview,3,0.02,1,0,2,17509
+ml engineers,3,0.02,0,3,0,17509
+ml training,3,0.02,0,3,0,17509
+model training,3,0.02,1,2,0,17509
+multi agentic ai applications,3,0.02,0,3,0,17509
+natural language understanding,3,0.02,0,2,1,17509
+on device ml,3,0.02,0,3,0,17509
+openai gpt,3,0.02,2,1,0,17509
+scikit learn,3,0.02,2,1,0,17509
+sensor fusion,3,0.02,0,3,0,17509
+spec driven development,3,0.02,3,0,0,17509
+speech models,3,0.02,0,3,0,17509
+speech recognition,3,0.02,0,3,0,17509
+speech to text,3,0.02,0,3,0,17509
+supervised fine tuning,3,0.02,2,1,0,17509
+supply chain ai,3,0.02,0,3,0,17509
+transformer architectures,3,0.02,1,2,0,17509
+transformer models,3,0.02,0,3,0,17509
+tts,3,0.02,0,3,0,17509
+vector embeddings,3,0.02,0,3,0,17509
+voice ai agents,3,0.02,0,3,0,17509
+world models,3,0.02,0,3,0,17509

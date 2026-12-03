@@ -1,0 +1,356 @@
+skill,vacancies_n,share_pct,required_n,preferred_n,mentioned_n,denominator
+communication,763,45.61,740,12,11,1673
+python,683,40.82,336,135,214,1673
+aws,585,34.97,230,179,177,1673
+ci cd,523,31.26,352,106,65,1673
+typescript,473,28.27,292,71,110,1673
+java,468,27.97,238,55,176,1673
+kubernetes,464,27.73,180,161,123,1673
+distributed systems,453,27.08,375,45,33,1673
+mentoring,420,25.1,361,19,40,1673
+react,404,24.15,204,86,114,1673
+c,329,19.67,179,45,119,1673
+docker,319,19.07,133,106,80,1673
+go,280,16.74,73,70,137,1673
+observability,268,16.02,177,38,53,1673
+javascript,244,14.58,163,30,51,1673
+sql,233,13.93,165,40,28,1673
+postgresql,211,12.61,90,41,80,1673
+collaboration,204,12.19,187,8,9,1673
+node js,203,12.13,116,30,57,1673
+microservices,201,12.01,142,31,28,1673
+terraform,200,11.95,70,58,72,1673
+agile,190,11.36,125,35,30,1673
+git,169,10.1,133,24,13,1673
+problem solving,168,10.04,159,7,2,1673
+kafka,167,9.98,43,61,63,1673
+code review,163,9.74,130,2,31,1673
+azure,157,9.38,24,54,79,1673
+gcp,155,9.26,18,53,84,1673
+rest apis,154,9.21,134,11,9,1673
+linux,148,8.85,109,25,14,1673
+mentorship,142,8.49,108,8,26,1673
+api design,138,8.25,122,9,7,1673
+automated testing,131,7.83,106,15,10,1673
+mysql,123,7.35,40,21,62,1673
+redis,123,7.35,26,22,75,1673
+rust,121,7.23,18,41,63,1673
+graphql,119,7.11,53,28,38,1673
+unit testing,115,6.87,103,6,6,1673
+testing,111,6.63,90,6,15,1673
+kotlin,110,6.58,49,24,37,1673
+system design,105,6.28,99,0,6,1673
+spring boot,95,5.68,66,17,12,1673
+angular,93,5.56,29,17,47,1673
+technical leadership,90,5.38,82,5,3,1673
+machine learning,80,4.78,40,24,16,1673
+infrastructure as code,79,4.72,51,23,5,1673
+devops,78,4.66,31,32,15,1673
+postgres,78,4.66,28,14,36,1673
+rest,78,4.66,52,7,19,1673
+next js,76,4.54,33,23,20,1673
+object oriented programming,76,4.54,69,4,3,1673
+apis,73,4.36,61,4,8,1673
+leadership,73,4.36,65,3,5,1673
+debugging,72,4.3,69,1,2,1673
+event driven architecture,72,4.3,41,21,10,1673
+mongodb,72,4.3,15,19,38,1673
+security,69,4.12,48,13,8,1673
+people management,68,4.06,66,3,0,1673
+datadog,67,4.0,13,16,38,1673
+engineering management,67,4.0,66,1,0,1673
+grafana,65,3.89,15,20,30,1673
+backend development,64,3.83,61,2,1,1673
+jenkins,64,3.83,16,20,28,1673
+elasticsearch,62,3.71,17,21,24,1673
+github actions,62,3.71,13,17,32,1673
+grpc,62,3.71,28,17,17,1673
+relational databases,62,3.71,47,6,9,1673
+english,61,3.65,60,1,0,1673
+net,61,3.65,40,4,17,1673
+software architecture,61,3.65,59,1,1,1673
+css,59,3.53,51,3,5,1673
+ruby,58,3.47,18,10,30,1673
+snowflake,58,3.47,11,24,23,1673
+data pipelines,56,3.35,36,11,9,1673
+dynamodb,56,3.35,14,11,31,1673
+cross functional collaboration,53,3.17,49,3,1,1673
+databases,52,3.11,37,12,3,1673
+golang,52,3.11,17,17,19,1673
+html,52,3.11,45,3,4,1673
+ownership,52,3.11,52,0,0,1673
+data structures and algorithms,51,3.05,47,1,3,1673
+jira,50,2.99,15,22,13,1673
+performance optimization,50,2.99,38,9,3,1673
+ruby on rails,50,2.99,23,12,15,1673
+data modeling,48,2.87,41,5,2,1673
+nosql,48,2.87,16,16,16,1673
+on call,48,2.87,38,2,8,1673
+cloud infrastructure,47,2.81,32,11,4,1673
+incident response,47,2.81,39,1,7,1673
+react native,47,2.81,18,18,11,1673
+prometheus,46,2.75,10,13,23,1673
+a b testing,45,2.69,22,18,5,1673
+cloud computing,45,2.69,39,6,0,1673
+fastapi,43,2.57,20,10,13,1673
+helm,43,2.57,15,15,13,1673
+software engineering,43,2.57,41,2,0,1673
+airflow,42,2.51,9,13,20,1673
+architecture,42,2.51,37,0,5,1673
+google cloud platform,42,2.51,7,23,12,1673
+system architecture,42,2.51,40,1,1,1673
+networking,39,2.33,24,13,2,1673
+rabbitmq,39,2.33,7,15,17,1673
+written communication,39,2.33,38,1,0,1673
+django,38,2.27,16,9,13,1673
+playwright,38,2.27,13,8,17,1673
+scala,38,2.27,6,8,24,1673
+containers,37,2.21,22,9,6,1673
+nosql databases,37,2.21,20,12,5,1673
+pytorch,37,2.21,9,17,11,1673
+spring,37,2.21,25,5,7,1673
+monitoring,36,2.15,24,5,7,1673
+aws lambda,35,2.09,15,12,8,1673
+bash,35,2.09,24,5,6,1673
+hiring,35,2.09,31,3,1,1673
+opentelemetry,35,2.09,9,15,11,1673
+data structures,34,2.03,34,0,0,1673
+rag,34,2.03,22,10,2,1673
+test driven development,34,2.03,30,3,1,1673
+continuous integration,33,1.97,25,3,5,1673
+databricks,33,1.97,6,13,14,1673
+restful apis,33,1.97,27,2,4,1673
+swift,33,1.97,13,5,15,1673
+communication skills,32,1.91,29,3,0,1673
+gitlab,32,1.91,14,5,13,1673
+vue,32,1.91,4,7,21,1673
+accessibility,31,1.85,16,6,9,1673
+android,31,1.85,20,5,6,1673
+clickhouse,31,1.85,5,13,13,1673
+cloud platforms,31,1.85,20,8,3,1673
+design systems,31,1.85,22,8,1,1673
+full stack development,31,1.85,30,1,0,1673
+integration testing,31,1.85,29,1,1,1673
+prompt engineering,31,1.85,17,12,2,1673
+test automation,31,1.85,25,2,4,1673
+ansible,30,1.79,10,10,10,1673
+design patterns,30,1.79,25,3,2,1673
+langchain,30,1.79,6,15,9,1673
+oauth,30,1.79,14,11,5,1673
+jest,29,1.73,10,7,12,1673
+project management,29,1.73,23,5,2,1673
+spark,29,1.73,6,8,15,1673
+vector databases,29,1.73,9,16,4,1673
+algorithms,28,1.67,27,1,0,1673
+object oriented design,28,1.67,27,1,0,1673
+redux,28,1.67,10,6,12,1673
+code reviews,27,1.61,22,0,5,1673
+github,27,1.61,14,3,10,1673
+teamwork,27,1.61,24,1,2,1673
+vue js,27,1.61,4,10,14,1673
+websockets,27,1.61,10,10,7,1673
+cassandra,26,1.55,2,11,13,1673
+coaching,26,1.55,24,1,1,1673
+confluence,26,1.55,7,12,7,1673
+gradle,26,1.55,11,4,11,1673
+open source,26,1.55,1,21,4,1673
+apache spark,25,1.49,14,7,4,1673
+backend engineering,25,1.49,24,0,1,1673
+computer science degree,25,1.49,19,5,1,1673
+data engineering,25,1.49,19,5,1,1673
+team leadership,25,1.49,23,2,0,1673
+apache kafka,24,1.43,9,9,6,1673
+api development,24,1.43,20,2,2,1673
+bigquery,24,1.43,4,5,15,1673
+concurrency,24,1.43,19,4,1,1673
+embedded systems,24,1.43,14,9,1,1673
+etl,24,1.43,17,7,0,1673
+php,24,1.43,8,8,8,1673
+saas,24,1.43,12,10,2,1673
+scrum,24,1.43,9,5,10,1673
+software testing,24,1.43,22,0,2,1673
+backend systems,23,1.37,22,0,1,1673
+dbt,23,1.37,6,8,9,1673
+html5,23,1.37,21,1,1,1673
+http,23,1.37,15,4,4,1673
+stakeholder management,23,1.37,22,0,1,1673
+tailwind css,23,1.37,9,4,10,1673
+coaching and mentoring,22,1.32,22,0,0,1673
+embedded linux,22,1.32,10,12,0,1673
+google cloud,22,1.32,3,6,13,1673
+junit,22,1.32,10,4,8,1673
+maven,22,1.32,9,7,6,1673
+mlops,22,1.32,11,7,4,1673
+attention to detail,21,1.26,19,1,1,1673
+containerization,21,1.26,12,6,3,1673
+cypress,21,1.26,3,7,11,1673
+jwt,21,1.26,16,2,3,1673
+llm,21,1.26,16,5,0,1673
+payments,21,1.26,9,12,0,1673
+platform engineering,21,1.26,13,6,2,1673
+agile methodologies,20,1.2,16,1,3,1673
+agile scrum,20,1.2,16,4,0,1673
+cloudformation,20,1.2,4,2,14,1673
+css3,20,1.2,19,0,1,1673
+devsecops,20,1.2,9,6,5,1673
+documentation,20,1.2,16,2,2,1673
+gitlab ci,20,1.2,5,5,10,1673
+langgraph,20,1.2,3,14,3,1673
+multithreading,20,1.2,11,6,3,1673
+real time systems,20,1.2,10,8,2,1673
+adaptability,19,1.14,17,1,1,1673
+application security,19,1.14,12,4,3,1673
+automation,19,1.14,12,2,5,1673
+data visualization,19,1.14,5,9,5,1673
+flask,19,1.14,1,3,15,1673
+oracle,19,1.14,10,3,6,1673
+pandas,19,1.14,7,4,8,1673
+sql server,19,1.14,8,2,9,1673
+temporal,19,1.14,3,9,7,1673
+version control,19,1.14,19,0,1,1673
+backend,18,1.08,16,0,2,1673
+backend services,18,1.08,15,1,2,1673
+cloud,18,1.08,9,4,5,1673
+computer science,18,1.08,12,5,1,1673
+frontend development,18,1.08,14,3,1,1673
+gitops,18,1.08,10,6,2,1673
+ios,18,1.08,10,4,4,1673
+rest api,18,1.08,16,1,1,1673
+tdd,18,1.08,8,10,0,1673
+webpack,18,1.08,5,6,7,1673
+caching,17,1.02,10,4,3,1673
+domain driven design,17,1.02,10,5,2,1673
+event driven architectures,17,1.02,11,5,1,1673
+iam,17,1.02,8,7,2,1673
+json,17,1.02,14,2,1,1673
+llms,17,1.02,12,5,0,1673
+oauth 2 0,17,1.02,9,7,1,1673
+root cause analysis,17,1.02,12,1,4,1673
+tensorflow,17,1.02,5,5,7,1673
+api integration,16,0.96,12,2,2,1673
+argocd,16,0.96,3,4,9,1673
+autonomy,16,0.96,15,0,1,1673
+bazel,16,0.96,4,6,6,1673
+c c,16,0.96,5,8,3,1673
+computer vision,16,0.96,2,10,4,1673
+cryptography,16,0.96,3,13,0,1673
+incident management,16,0.96,13,1,2,1673
+mcp,16,0.96,4,10,2,1673
+openid connect,16,0.96,6,10,0,1673
+pytest,16,0.96,7,3,6,1673
+reliability,16,0.96,15,0,1,1673
+ros,16,0.96,3,10,3,1673
+sentry,16,0.96,4,5,7,1673
+software design patterns,16,0.96,14,1,1,1673
+systems programming,16,0.96,14,2,0,1673
+technical documentation,16,0.96,14,1,1,1673
+xml,16,0.96,10,1,5,1673
+azure devops,15,0.9,6,3,6,1673
+claude code,15,0.9,10,1,5,1673
+generative ai,15,0.9,10,5,0,1673
+identity and access management,15,0.9,11,4,0,1673
+message queues,15,0.9,10,4,1,1673
+nestjs,15,0.9,2,10,3,1673
+opensearch,15,0.9,4,3,8,1673
+rtos,15,0.9,9,5,1,1673
+salesforce,15,0.9,5,7,3,1673
+software development,15,0.9,15,0,0,1673
+splunk,15,0.9,4,5,6,1673
+state management,15,0.9,15,0,0,1673
+agentic systems,14,0.84,9,5,0,1673
+amazon web services,14,0.84,3,3,8,1673
+cuda,14,0.84,3,10,1,1673
+fhir,14,0.84,4,8,2,1673
+figma,14,0.84,8,2,4,1673
+frontend,14,0.84,9,1,4,1673
+istio,14,0.84,2,4,8,1673
+jetpack compose,14,0.84,10,2,2,1673
+nats,14,0.84,0,6,8,1673
+performance testing,14,0.84,8,4,2,1673
+reactjs,14,0.84,7,5,2,1673
+selenium,14,0.84,2,6,6,1673
+service oriented architecture,14,0.84,14,0,0,1673
+site reliability engineering,14,0.84,12,0,2,1673
+software development lifecycle,14,0.84,14,0,0,1673
+solid principles,14,0.84,12,0,2,1673
+vite,14,0.84,5,3,6,1673
+aws cdk,13,0.78,3,3,7,1673
+blockchain,13,0.78,5,7,1,1673
+cursor,13,0.78,4,1,8,1673
+electrical engineering,13,0.78,12,1,0,1673
+elixir,13,0.78,4,6,4,1673
+functional programming,13,0.78,6,5,2,1673
+hipaa,13,0.78,2,11,0,1673
+llamaindex,13,0.78,1,6,6,1673
+monitoring and observability,13,0.78,5,6,2,1673
+performance tuning,13,0.78,6,4,3,1673
+rbac,13,0.78,6,4,3,1673
+s3,13,0.78,4,2,7,1673
+shell scripting,13,0.78,9,3,1,1673
+soap,13,0.78,7,1,5,1673
+software development life cycle,13,0.78,12,0,1,1673
+swiftui,13,0.78,6,3,4,1673
+ai agents,12,0.72,6,5,1,1673
+apache airflow,12,0.72,3,5,4,1673
+apache iceberg,12,0.72,3,4,5,1673
+engineering leadership,12,0.72,12,0,0,1673
+english communication,12,0.72,12,0,0,1673
+hibernate,12,0.72,3,4,5,1673
+i2c,12,0.72,8,4,0,1673
+mvvm,12,0.72,11,0,1,1673
+nodejs,12,0.72,8,2,2,1673
+numpy,12,0.72,5,3,4,1673
+openapi,12,0.72,6,4,2,1673
+recruiting,12,0.72,11,0,1,1673
+robotics,12,0.72,3,7,2,1673
+saml,12,0.72,9,2,1,1673
+serverless,12,0.72,5,5,2,1673
+spi,12,0.72,8,4,0,1673
+stakeholder collaboration,12,0.72,12,0,0,1673
+storybook,12,0.72,4,1,7,1673
+team management,12,0.72,12,0,0,1673
+can,11,0.66,7,4,0,1673
+continuous delivery,11,0.66,9,0,2,1673
+developer tooling,11,0.66,8,3,0,1673
+event driven systems,11,0.66,6,5,0,1673
+experimentation,11,0.66,6,1,4,1673
+express,11,0.66,5,1,5,1673
+fintech,11,0.66,1,8,2,1673
+flink,11,0.66,0,5,6,1673
+flutter,11,0.66,4,4,3,1673
+gitlab ci cd,11,0.66,3,6,2,1673
+iot,11,0.66,0,11,0,1673
+low latency systems,11,0.66,6,1,4,1673
+microsoft azure,11,0.66,4,1,6,1673
+new relic,11,0.66,2,4,5,1673
+people leadership,11,0.66,11,0,0,1673
+performance profiling,11,0.66,8,3,0,1673
+protobuf,11,0.66,3,5,3,1673
+react testing library,11,0.66,5,4,2,1673
+security engineering,11,0.66,9,2,0,1673
+sre,11,0.66,7,3,1,1673
+stripe,11,0.66,0,7,4,1673
+tcp ip,11,0.66,8,3,0,1673
+technical writing,11,0.66,7,4,0,1673
+agile development,10,0.6,8,2,0,1673
+algorithms and data structures,10,0.6,8,1,1,1673
+authentication,10,0.6,7,1,2,1673
+backend architecture,10,0.6,10,0,0,1673
+clean architecture,10,0.6,5,2,3,1673
+data quality,10,0.6,7,1,2,1673
+device drivers,10,0.6,8,2,0,1673
+ember,10,0.6,1,2,7,1673
+end to end testing,10,0.6,7,2,1,1673
+feature flags,10,0.6,6,2,2,1673
+frontend architecture,10,0.6,10,0,0,1673
+microsoft sql server,10,0.6,3,4,3,1673
+openshift,10,0.6,4,4,2,1673
+operating systems,10,0.6,7,2,1,1673
+parquet,10,0.6,4,5,1,1673
+ray,10,0.6,3,6,1,1673
+react js,10,0.6,6,1,3,1673
+reactive programming,10,0.6,6,2,2,1673
+responsive design,10,0.6,9,1,0,1673
+soc 2,10,0.6,2,7,1,1673
+systems design,10,0.6,6,1,3,1673
+technical communication,10,0.6,10,0,0,1673

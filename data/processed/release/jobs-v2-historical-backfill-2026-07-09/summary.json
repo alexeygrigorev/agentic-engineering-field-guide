@@ -1,0 +1,67 @@
+{
+  "name": "jobs-v2-historical-backfill-2026-07-09",
+  "provenance": {
+    "extraction_source": "release/jobs-v2-historical-backfill-2026-07-09/extraction.jsonl.gz (this repository)",
+    "pinned_repo": "alexeygrigorev/research-dump",
+    "pinned_commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+    "extraction_sha256": "a1a6d53354032ff055669ed2392ca6871b5b8baee45bb1f001208e1833238aa4",
+    "model": "glm-5.3-flash",
+    "prompt_version": "jobs-v2",
+    "normalizer_version": "conservative-v1",
+    "inputs": {
+      "repo_path": "data/historical/clean/vacancies.jsonl.gz",
+      "sha256": "ac8032a24ed68db784031d7202fb8f28078d6414d20d5ddaf57c86c469ac0d2c",
+      "upstream": "https://github.com/alexeygrigorev/research-dump/blob/7bcf7cc507187b4747850ffcf644c3da7378f04e/agentic-engineering-field-guide/data/historical/clean/vacancies.jsonl.gz",
+      "missing_descriptions": 0,
+      "unique_texts": 12327,
+      "rows_in_clean_file": 12522,
+      "rows_already_in_frozen_extraction": 10849,
+      "backfill_rows": 1673,
+      "backfill_unique_texts": 1653,
+      "backfill_archive_months": {
+        "2026-07": 547,
+        "2026-08": 572,
+        "2026-09": 554
+      }
+    },
+    "run_summary": "run-summary.json"
+  },
+  "validation": {
+    "rows": 1673,
+    "status": {
+      "ok": 1673
+    },
+    "ok_rate_excluding_missing": 1.0,
+    "min_ok_rate": 0.99,
+    "error_reasons": {},
+    "evidence_regrounded_rows": 1673,
+    "evidence_regrounding": "pinned extract_jobs.validate re-run on every ok row against the text normalized from the pinned cleaned archive file"
+  },
+  "counts": {
+    "rows": 1673,
+    "unique_vacancies": 1673,
+    "repost_rows_in_cohort": 0,
+    "prior_rows_used_for_dedup": 0,
+    "skill_mentions": 25657,
+    "ai_mentions": 2949,
+    "undated_unique_vacancies": 3
+  },
+  "thresholds": {
+    "skills_min_vacancies": 10,
+    "ai_mentions_min_vacancies": 3
+  },
+  "files": {
+    "aggregates/ai_mentions.csv": "14ce68ecf07213dca74f2434ab90ad93d625050e0979461ed8d68ce762c85ef4",
+    "aggregates/ai_tool_groups.csv": "3e06fc362299db45ea6c6453e4e118f860a17776620b374c8802b8daf1639308",
+    "aggregates/breakdowns.csv": "2fa7657f2601d2b5674f78391956c00ae96eedaf60037a4cecd140e6da60685b",
+    "aggregates/cohorts.csv": "71472e6865de0f12a21296b372a23769de3bee4e047c1732e79d617ad50fa213",
+    "aggregates/salary.csv": "dd024a1aee18c576f59db6a2fedcd78a644a5777cf38732b4d19b9bc8c3509ed",
+    "aggregates/skills.csv": "a27999d856b9c85a68c10973f74875ea09eb1913a0d9c8c820dc9198a13f8542",
+    "ai_mentions.csv.gz": "fe4f0eb4dd9688ba8b2a4bcc0fa774ca7913c44973cd7b5b719060d6ee57368e",
+    "extraction.jsonl.gz": "a1a6d53354032ff055669ed2392ca6871b5b8baee45bb1f001208e1833238aa4",
+    "run-summary.json": "307e7c0c11b93017e2bd7c640c03d74bc431c04eba04198184593810a08208bd",
+    "sample.jsonl": "59c1edea1d32a27c89c05f9b4f1a685a749a201f2ac83b4f406411be1d863f0f",
+    "skills.csv.gz": "7b71661e25acb3c3859a245fcd6d294ca1d775c8c0330b061fbc96954ed2494d",
+    "vacancies.csv.gz": "77b6e254dda86a75a863ae6187c7fefcb927c016e7576ed407bf2d0f5c17f5a4"
+  }
+}
