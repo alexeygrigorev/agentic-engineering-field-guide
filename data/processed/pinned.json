@@ -14,7 +14,8 @@
     "agentic-engineering-field-guide/data/historical/extracted/SCHEMA.md": "f204a222ea79288640eb63f393957d7e8e126bc664b25bfabc4dc74288131e0d",
     "agentic-engineering-field-guide/data/live/extracted/vacancies.jsonl.gz": "ccb121d9e78653bd9983e32dc9490e250abff235933cb3b6432148aab52aaa49",
     "agentic-engineering-field-guide/reports/input-manifest.json": "c46a011b884c66e59e66b8e8654c71d337dfcb3ffb044faa56a1550daab94160",
-    "agentic-engineering-field-guide/reports/run-summary-2026-11-25.json": "954042f9b24263066b6ac24be16e6c4b266f3c672388d311bef31c63a6a1abef"
+    "agentic-engineering-field-guide/reports/run-summary-2026-11-25.json": "954042f9b24263066b6ac24be16e6c4b266f3c672388d311bef31c63a6a1abef",
+    "agentic-engineering-field-guide/data/historical/extracted/vacancies.jsonl.gz": "564b745c7ae99664d35629a1a4908e33836fd8dc251939256ff10cab078be8ed"
   },
   "release": {
     "name": "jobs-v2-builtin-live-2026-11",
@@ -22,6 +23,28 @@
     "snapshots": {
       "2026-11-14": "59126d538145ec21faed82bc648cbd5536048de3",
       "2026-11-25": "79ec4c08d849cfd9320dbb5438b74bcf223f7353"
+    }
+  },
+  "historical": {
+    "frozen": {
+      "name": "jobs-v2-historical-2026-11-15",
+      "extraction": "agentic-engineering-field-guide/data/historical/extracted/vacancies.jsonl.gz",
+      "input": {
+        "repo_path": "data/historical/baseline/jobs-v2-vacancies.jsonl.gz",
+        "sha256": "7b61296d8c381bd73286089a4dc9f6ea07b3922673143bfc493ea8729d01db20",
+        "upstream": "30ab37b7a287ede1d9361ca16ca147914e9a402d:agentic-engineering-field-guide/data/historical/clean/vacancies.jsonl.gz"
+      }
+    },
+    "backfill": {
+      "name": "jobs-v2-historical-backfill-2026-07-09",
+      "input": {
+        "repo_path": "data/historical/clean/vacancies.jsonl.gz",
+        "sha256": "ac8032a24ed68db784031d7202fb8f28078d6414d20d5ddaf57c86c469ac0d2c",
+        "upstream": "7bcf7cc507187b4747850ffcf644c3da7378f04e:agentic-engineering-field-guide/data/historical/clean/vacancies.jsonl.gz"
+      }
+    },
+    "analysis": {
+      "name": "jobs-v2-analysis-2026-11"
     }
   }
 }

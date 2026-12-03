@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      # Pinned research-dump files; sha256 is re-verified on every run.
+      - uses: actions/cache@v4
+        with:
+          path: data/processed/.pinned
+          key: pinned-${{ hashFiles('data/processed/pinned.json') }}
       - run: uv run python -m py_compile scripts/*.py
       - run: uv run python scripts/pipeline.py check
       - name: Reproduce archive trend counts

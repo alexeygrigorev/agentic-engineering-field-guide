@@ -1,0 +1,34 @@
+{
+  "model": "glm-5.3-flash",
+  "endpoint": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+  "rows": 1673,
+  "unique_texts": 1653,
+  "selected": 1653,
+  "ok": 1653,
+  "failed": 0,
+  "prompt_tokens": 2731379,
+  "completion_tokens": 1125940,
+  "cached_tokens": 532736,
+  "api_equivalent_usd": 0.90874853,
+  "billing": "Existing Coding Plan subscription; token-price equivalent is an estimate, not an invoice",
+  "elapsed_s": 1,
+  "limit": null,
+  "attempts": 1,
+  "finished_with_failed_hashes": false,
+  "input": {
+    "source": "https://github.com/alexeygrigorev/research-dump/blob/7bcf7cc507187b4747850ffcf644c3da7378f04e/agentic-engineering-field-guide/data/historical/clean/vacancies.jsonl.gz",
+    "commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+    "sha256": "ac8032a24ed68db784031d7202fb8f28078d6414d20d5ddaf57c86c469ac0d2c",
+    "missing_descriptions": 0,
+    "unique_texts": 12327,
+    "rows_in_clean_file": 12522,
+    "rows_already_in_frozen_extraction": 10849,
+    "backfill_rows": 1673,
+    "backfill_unique_texts": 1653,
+    "backfill_archive_months": {
+      "2026-07": 547,
+      "2026-08": 572,
+      "2026-09": 554
+    }
+  }
+}

@@ -12,8 +12,9 @@ Subcommands:
 - `validate --snapshot D` - schema, status, ok-rate and evidence re-grounding checks (offline)
 - `report --snapshot D` - flatten, dedup and aggregate (offline)
 - `run --snapshot D` - all four steps
-- `materialize` - rebuild the committed release from the pinned extraction (offline)
-- `check` - CI: pinned regressions + rebuild the release and compare byte for byte
+- `historical-backfill` - extract the cleaned July-September 2026 archive backfill (needs the Z.ai key)
+- `materialize` - rebuild every committed release from its pinned or committed extraction (offline)
+- `check` - CI: pinned regressions + rebuild every release and compare byte for byte
 """
 import argparse
 import collections as C
@@ -65,7 +66,7 @@ def write_text(path, text):
 
 def write_csv(path, fields, rows):
     s = io.StringIO()
-    w = csv.DictWriter(s, fields, lineterminator='\n')
+    w = csv.DictWriter(s, fields, lineterminator='\n', extrasaction='ignore')
     w.writeheader()
     w.writerows(rows)
     write_text(path, s.getvalue())
@@ -177,7 +178,7 @@ def cmd_extract(a):
 
 # Step 3: validate
 
-def check_rows(rows, texts=None):
+def check_rows(rows, texts=None, dataset='live'):
     """Row invariants of pinned check_extraction.main (its fixed 11,292/7,094 counts and pilot
     files are release-specific and dropped) plus evidence re-grounding against local text."""
     from jsonschema import Draft202012Validator
@@ -190,7 +191,7 @@ def check_rows(rows, texts=None):
     reasons = C.Counter()
     regrounded = 0
     for x in rows:
-        need(x['dataset'] == 'live', 'dataset must be live')
+        need(x['dataset'] == dataset, f'dataset must be {dataset}')
         need(x['status'] in ['ok', 'missing_description', 'error'], f"status {x['status']}")
         need(set(x['tags']) == {'qa_sdet', 'intern', 'staff', 'non_english'}, 'tags')
         status[x['status']] += 1
@@ -216,7 +217,8 @@ def check_rows(rows, texts=None):
     return {'rows': len(rows), 'status': dict(sorted(status.items())), 'ok_rate_excluding_missing': round(ok_rate, 4),
             'min_ok_rate': MIN_OK_RATE, 'error_reasons': dict(reasons.most_common()),
             'evidence_regrounded_rows': regrounded,
-            'evidence_regrounding': 'pinned extract_jobs.validate re-run on every ok row against the text normalized from local raw files'
+            'evidence_regrounding': 'pinned extract_jobs.validate re-run on every ok row against the '
+            + ('text normalized from local raw files' if dataset == 'live' else 'text normalized from the pinned cleaned archive file')
             if texts is not None else 'not run (no local text)'}
 
 
@@ -257,6 +259,13 @@ VACANCY_FIELDS = [
     'ai_developer_tool', 'ai_product_work', 'ai_general',
 ]
 DIMENSIONS = ['region', 'posted_month', 'title_role', 'extracted_role', 'seniority', 'workplace']
+# Historical archive rows have no snapshot date. They keep their archive provenance instead.
+ARCHIVE_FIELDS = ['dataset', 'archive', 'crawl', 'archive_month', 'month_basis', 'first_seen', 'last_seen', 'n_captures']
+HISTORICAL_FIELDS = [f for f in VACANCY_FIELDS if f not in ('snapshot_date', 'canonical_snapshot')]
+HISTORICAL_FIELDS[1:1] = ARCHIVE_FIELDS
+HISTORICAL_FIELDS.insert(HISTORICAL_FIELDS.index('canonical_id') + 1, 'canonical_dataset')
+HISTORICAL_DIMENSIONS = ['source', 'archive_month'] + DIMENSIONS
+ANALYSIS_DIMENSIONS = ['dataset', 'source'] + DIMENSIONS
 
 
 def jdump(v):
@@ -274,9 +283,13 @@ def flat(r, audit):
     contexts = {x['context'] for x in ai}
     rj = pinned.load().report_jobs
     return {
-        'vacancy_id': r['vacancy_id'], 'source': r['source'], 'job_id': r['job_id'], 'snapshot_date': r['snapshot_date'],
+        'vacancy_id': r['vacancy_id'], 'source': r['source'], 'job_id': r['job_id'], 'snapshot_date': r.get('snapshot_date', ''),
+        'dataset': r['dataset'], 'archive': r.get('archive', ''), 'crawl': r.get('crawl', ''),
+        'archive_month': r.get('month', ''), 'month_basis': r.get('month_basis', ''), 'first_seen': r.get('first_seen', ''),
+        'last_seen': r.get('last_seen', ''), 'n_captures': r.get('n_captures', ''),
         'posted_date': r['posted_date'], 'original_posted_date': audit['original_posted_date'] or '',
         'canonical_id': audit['canonical_id'], 'canonical_snapshot': audit['canonical_dataset'].removeprefix('live:'),
+        'canonical_dataset': audit['canonical_dataset'],
         'is_repost': audit['is_repost'], 'title': r['title'], 'company': r['company'], 'locations': jdump(r['locations']),
         'region': r['region'], 'regions_all': jdump(r['regions_all']), 'remote': r.get('remote'),
         'employment_type': r.get('employment_type', ''), 'url': r['url'], 'title_role': rj.six_role(r),
@@ -303,14 +316,17 @@ def flat(r, audit):
 
 
 def prior_rows(exclude):
-    """Committed release rows (pinned field subset) used to flag reposts of earlier cohorts."""
+    """Committed release rows (pinned field subset) used to flag reposts of earlier cohorts.
+
+    Includes the historical archive releases, so a new snapshot is linked to archived postings too."""
     rows = []
     for path in sorted(RELEASES.glob('*/vacancies.csv.gz')):
         with gzip.open(path, 'rt') as f:
             for r in csv.DictReader(f):
-                if r['snapshot_date'] in exclude:
+                if r.get('snapshot_date') in exclude:
                     continue
-                rows.append({'dataset': 'live:' + r['snapshot_date'], 'vacancy_id': r['vacancy_id'], 'source': r['source'],
+                dataset = r['dataset'] if 'dataset' in r else 'live:' + r['snapshot_date']
+                rows.append({'dataset': dataset, 'vacancy_id': r['vacancy_id'], 'source': r['source'],
                              'job_id': r['job_id'], 'url': r['url'], 'company': r['company'], 'title': r['title'],
                              'locations': json.loads(r['locations']), 'posted_date': r['posted_date']})
     return rows
@@ -321,6 +337,12 @@ def dim_value(r, dim):
     ok = r['status'] == 'ok'
     if dim == 'region':
         return r['region']
+    if dim == 'source':
+        return r['source']
+    if dim == 'archive_month':
+        return r['month']
+    if dim == 'dataset':
+        return r['dataset']
     if dim == 'posted_month':
         return (r['original_posted_date'] or 'undated')[:7]
     if dim == 'title_role':
@@ -347,30 +369,53 @@ def share_row(st, **key):
     return row
 
 
-def build(rows, out, name, provenance, validation, prior=()):
-    """Write the flattened tables, aggregates, sample and REPORT.md for one cohort of rows."""
+def dataset_key(r):
+    """Dedup key of a row's source dataset. `historical` sorts first, as in pinned report_jobs."""
+    return 'historical' if r['dataset'] == 'historical' else 'live:' + r['snapshot_date']
+
+
+COHORT_TYPES = {'snapshot': ('snapshot_rows', 'snapshot_date'), 'archive_month': ('archive_month_rows', 'month'),
+                'dataset': ('dataset_rows', 'dataset')}
+
+
+def build(rows, out, name, provenance, validation, prior=(), fields=VACANCY_FIELDS, dimensions=DIMENSIONS,
+          cohort='snapshot', tables=True, extra=None):
+    """Write the flattened tables, aggregates, sample and REPORT.md for one cohort of rows.
+
+    `tables=False` writes aggregates and a dedup link table only (for a combination of releases
+    whose row tables are already committed). `extra(unique, audit, agg)` adds release-specific
+    aggregates and returns a dict merged into summary.json.
+    """
     rj = pinned.load().report_jobs
-    keyed = [dict(r, dataset='live:' + r['snapshot_date']) for r in rows]
+    keyed = [dict(r, dataset=dataset_key(r)) for r in rows]
     canonical, audit = rj.dedup(list(prior) + keyed)
     amap = {(a['dataset'], a['vacancy_id']): a for a in audit}
     current = {(r['dataset'], r['vacancy_id']) for r in keyed}
     unique = sorted((c for c in canonical if (c['dataset'], c['vacancy_id']) in current), key=lambda r: r['vacancy_id'])
-    order = sorted(keyed, key=lambda r: (r['snapshot_date'], r['vacancy_id']))
+    # (dataset, vacancy_id) equals the former (snapshot_date, vacancy_id) order for live rows.
+    order = sorted(keyed, key=lambda r: (r['dataset'], r['vacancy_id']))
     out.mkdir(parents=True, exist_ok=True)
+    cohort_col = 'snapshot_date' if fields is VACANCY_FIELDS else 'dataset'
 
-    write_csv(out / 'vacancies.csv.gz', VACANCY_FIELDS, [flat(r, amap[(r['dataset'], r['vacancy_id'])]) for r in order])
     skill_rows, ai_rows = [], []
     for r in order:
         for x in (r.get('extracted') or {}).get('skills', []):
-            skill_rows.append({'vacancy_id': r['vacancy_id'], 'snapshot_date': r['snapshot_date'], 'name': x['name'],
+            skill_rows.append({'vacancy_id': r['vacancy_id'], cohort_col: r.get(cohort_col, ''), 'name': x['name'],
                                'name_norm': rj.norm(x['name']), 'requirement': x['requirement'], 'evidence': x['evidence']})
         for x in (r.get('extracted') or {}).get('ai_mentions', []):
             groups = [g for g, pred in rj.TOOL_GROUPS if pred({rj.norm(x['name'])})]
-            ai_rows.append({'vacancy_id': r['vacancy_id'], 'snapshot_date': r['snapshot_date'], 'name': x['name'],
+            ai_rows.append({'vacancy_id': r['vacancy_id'], cohort_col: r.get(cohort_col, ''), 'name': x['name'],
                             'name_norm': rj.norm(x['name']), 'context': x['context'], 'tool_groups': jdump(groups),
                             'evidence': x['evidence']})
-    write_csv(out / 'skills.csv.gz', list(skill_rows[0]) if skill_rows else ['vacancy_id'], skill_rows)
-    write_csv(out / 'ai_mentions.csv.gz', list(ai_rows[0]) if ai_rows else ['vacancy_id'], ai_rows)
+    if tables:
+        write_csv(out / 'vacancies.csv.gz', fields, [flat(r, amap[(r['dataset'], r['vacancy_id'])]) for r in order])
+        write_csv(out / 'skills.csv.gz', list(skill_rows[0]) if skill_rows else ['vacancy_id'], skill_rows)
+        write_csv(out / 'ai_mentions.csv.gz', list(ai_rows[0]) if ai_rows else ['vacancy_id'], ai_rows)
+    else:
+        links = sorted((a for a in audit if (a['dataset'], a['vacancy_id']) in current),
+                       key=lambda a: (a['dataset'], a['vacancy_id']))
+        write_csv(out / 'links.csv.gz', ['dataset', 'vacancy_id', 'posted_date', 'canonical_dataset', 'canonical_id',
+                                         'original_posted_date', 'is_repost'], links)
 
     agg = out / 'aggregates'
 
@@ -378,15 +423,16 @@ def build(rows, out, name, provenance, validation, prior=()):
         return [r['extracted']['experience']['min_years'] for r in subset
                 if r['status'] == 'ok' and r['extracted']['experience']['min_years'] is not None]
 
+    cohort_type, cohort_key = COHORT_TYPES[cohort]
     cohorts = []
-    for snap in sorted({r['snapshot_date'] for r in rows}):
-        subset = [r for r in keyed if r['snapshot_date'] == snap]
-        cohorts.append(share_row(rj.stats(subset), cohort_type='snapshot_rows', cohort=snap, _years=years(subset)))
+    for value in sorted({r[cohort_key] for r in keyed}):
+        subset = [r for r in keyed if r[cohort_key] == value]
+        cohorts.append(share_row(rj.stats(subset), cohort_type=cohort_type, cohort=value, _years=years(subset)))
     cohorts.append(share_row(rj.stats(unique), cohort_type='unique_vacancies', cohort='all', _years=years(unique)))
     write_csv(agg / 'cohorts.csv', list(cohorts[0]), cohorts)
 
     breakdown = []
-    for dim in DIMENSIONS:
+    for dim in dimensions:
         groups = C.defaultdict(list)
         for r in unique:
             groups[dim_value(r, dim)].append(r)
@@ -458,7 +504,8 @@ def build(rows, out, name, provenance, validation, prior=()):
     ok_rows = sorted((r for r in rows if r['status'] == 'ok'), key=lambda r: r['text_hash'])
     err_rows = sorted((r for r in rows if r['status'] != 'ok'), key=lambda r: r['text_hash'])
     sample = ok_rows[:SAMPLE_OK] + err_rows[:SAMPLE_ERROR]
-    write_text(out / 'sample.jsonl', ''.join(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n' for r in sample))
+    if tables:
+        write_text(out / 'sample.jsonl', ''.join(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n' for r in sample))
 
     summary = {
         'name': name,
@@ -469,20 +516,26 @@ def build(rows, out, name, provenance, validation, prior=()):
             'unique_vacancies': len(unique),
             'repost_rows_in_cohort': sum(amap[(r['dataset'], r['vacancy_id'])]['is_repost'] for r in keyed),
             'prior_rows_used_for_dedup': len(prior),
+            **({'rows_by_dataset': dict(sorted(C.Counter(r['dataset'] for r in keyed).items()))} if cohort == 'dataset' else {}),
             'skill_mentions': len(skill_rows),
             'ai_mentions': len(ai_rows),
             'undated_unique_vacancies': sum(not r['original_posted_date'] for r in unique),
         },
         'thresholds': {'skills_min_vacancies': SKILL_MIN_N, 'ai_mentions_min_vacancies': AI_MIN_N},
     }
+    if extra:
+        summary.update(extra(unique, audit, agg))
     files = sorted(p for p in out.rglob('*') if p.is_file() and p.name not in ('summary.json', 'REPORT.md'))
     summary['files'] = {str(p.relative_to(out)): sha256_file(p) for p in files}
     write_json(out / 'summary.json', summary)
-    write_text(out / 'REPORT.md', report_md(name, summary, cohorts, tools, skills, ai, breakdown))
+    write_text(out / 'REPORT.md', report_md(name, summary, cohorts, tools, skills, ai, breakdown, dimensions))
     return summary
 
 
-def report_md(name, summary, cohorts, tools, skills, ai, breakdown):
+COHORT_LABELS = {'snapshot_rows': '{} rows', 'archive_month_rows': '{} archive month', 'dataset_rows': '{} rows'}
+
+
+def report_md(name, summary, cohorts, tools, skills, ai, breakdown, dimensions=DIMENSIONS):
     c = summary['counts']
     u = cohorts[-1]
     lines = [f'# {name}', '',
@@ -495,7 +548,7 @@ def report_md(name, summary, cohorts, tools, skills, ai, breakdown):
              '## Cohorts', '',
              '| cohort | vacancies | extracted | any AI % | AI developer tool % |', '|---|---:|---:|---:|---:|']
     for r in cohorts:
-        label = f"{r['cohort']} rows" if r['cohort_type'] == 'snapshot_rows' else 'unique vacancies'
+        label = COHORT_LABELS[r['cohort_type']].format(r['cohort']) if r['cohort_type'] != 'unique_vacancies' else 'unique vacancies'
         lines.append(f"| {label} | {r['vacancies_n']:,} | {r['extracted_n']:,} | {r['ai_any_pct']} | {r['ai_developer_tool_pct']} |")
     lines += ['', '## AI development tools', '', 'Share of extracted unique vacancies. The developer tool column only counts mentions the model classified as tools used to build software.', '',
               '| tool group | any context % | developer tool % |', '|---|---:|---:|']
@@ -506,7 +559,26 @@ def report_md(name, summary, cohorts, tools, skills, ai, breakdown):
     lines += [f"| {s['name']} | {s['vacancies_n']} | {s['share_pct']} | {s['developer_tool_n']} | {s['product_work_n']} | {s['general_n']} |" for s in ai[:15]]
     lines += ['', '## Title roles', '', '| title role | vacancies | any AI % | AI developer tool % |', '|---|---:|---:|---:|']
     lines += [f"| {b['value']} | {b['vacancies_n']} | {b['ai_any_pct']} | {b['ai_developer_tool_pct']} |" for b in breakdown if b['dimension'] == 'title_role']
-    lines += ['', 'Full breakdowns by region, publication month, extracted role, seniority and workplace are in `aggregates/breakdowns.csv`.', '']
+    windows = summary.get('windows')
+    if windows:
+        lines += ['', '## Publication windows', '',
+                  'Unique vacancies by original publication date, as in the pinned `report_jobs` windows.', '',
+                  '| window | dates | vacancies | extracted | reposts removed | any AI % | AI developer tool % |',
+                  '|---|---|---:|---:|---:|---:|---:|']
+        lines += [f"| {w['window']} | {w['start']} to {w['end']} | {w['vacancies_n']:,} | {w['extracted_n']:,} | "
+                  f"{w['reposts_removed_original_window']} | {w['ai_any_pct']} | {w['ai_developer_tool_pct']} |" for w in windows]
+        lines += ['', 'Per title role and per AI tool group: `aggregates/windows.csv` and `aggregates/windows_tool_groups.csv`.']
+    if summary.get('backfill_sensitivity'):
+        b = summary['backfill_sensitivity']
+        lines += ['', '## July to September 2026 backfill', '',
+                  f"The backfill release is not part of this analysis input. Adding its {b['rows']:,} rows gives "
+                  f"{b['unique_vacancies']:,} unique vacancies. Window shares with the backfill added:", '',
+                  '| window | vacancies | any AI % | AI developer tool % |', '|---|---:|---:|---:|']
+        lines += [f"| {w['window']} | {w['vacancies_n']:,} | {w['ai_any_pct']} | {w['ai_developer_tool_pct']} |" for w in b['windows']]
+    names = {'region': 'region', 'posted_month': 'publication month', 'title_role': 'title role', 'extracted_role': 'extracted role',
+             'seniority': 'seniority', 'workplace': 'workplace', 'source': 'source', 'archive_month': 'archive month', 'dataset': 'dataset'}
+    listed = [names[d] for d in dimensions if d != 'title_role']
+    lines += ['', f"Full breakdowns by {', '.join(listed[:-1])} and {listed[-1]} are in `aggregates/breakdowns.csv`.", '']
     return '\n'.join(lines)
 
 
@@ -548,39 +620,251 @@ def cmd_run(a):
 
 # Release
 
-def materialize(dest):
-    rel = pinned.MANIFEST['release']
-    rows = read_jsonl_gz(pinned.path(rel['extraction'].removeprefix(pinned.PREFIX + '/')))
-    need(sorted({r['snapshot_date'] for r in rows}) == sorted(rel['snapshots']), 'release snapshots')
-    texts, manifests = texts_for(sorted(rel['snapshots']))
+LIVE_RELEASE = pinned.MANIFEST['release']
+HIST = pinned.MANIFEST['historical']
+BACKFILL_DIR = RELEASES / HIST['backfill']['name']
+BACKFILL_EXTRACTION = 'extraction.jsonl.gz'
+
+
+def live_release_rows():
+    return read_jsonl_gz(pinned.path(LIVE_RELEASE['extraction'].removeprefix(pinned.PREFIX + '/')))
+
+
+def frozen_rows():
+    return read_jsonl_gz(pinned.path(HIST['frozen']['extraction'].removeprefix(pinned.PREFIX + '/')))
+
+
+def historical_inputs(spec):
+    """Pinned `extract_jobs.inputs` on a cleaned archive file in data/historical (live input disabled)."""
+    ej = pinned.load().extract_jobs
+    clean = REPO / spec['repo_path']
+    need(clean.exists(), f'missing cleaned archive file {clean}')
+    need(sha256_file(clean) == spec['sha256'], f"{spec['repo_path']}: sha256 differs from pinned.json")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'data/historical/clean').mkdir(parents=True)
+        (root / 'data/historical/clean/vacancies.jsonl.gz').symlink_to(clean)
+        saved = ej.ROOT
+        ej.ROOT = root
+        try:
+            rows = ej.inputs(REPO / 'nonexistent', snapshots=())
+        finally:
+            ej.ROOT = saved
+    commit, path = spec['upstream'].split(':', 1)
+    manifest = {'repo_path': spec['repo_path'], 'sha256': spec['sha256'],
+                'upstream': f"https://github.com/{pinned.MANIFEST['repo']}/blob/{commit}/{path}", 'rows': len(rows),
+                'missing_descriptions': sum(not r['extraction_text'] for r in rows),
+                'unique_texts': len({r['text_hash'] for r in rows if r['extraction_text']})}
+    return rows, manifest
+
+
+def backfill_inputs():
+    """Rows of the pinned (later) cleaned file that the frozen November 15 extraction did not cover."""
+    rows, manifest = historical_inputs(HIST['backfill']['input'])
+    frozen = {r['vacancy_id'] for r in frozen_rows()}
+    new = [r for r in rows if r['vacancy_id'] not in frozen]
+    manifest.update(rows_in_clean_file=manifest.pop('rows'), rows_already_in_frozen_extraction=len(rows) - len(new),
+                    backfill_rows=len(new), backfill_unique_texts=len({r['text_hash'] for r in new if r['extraction_text']}),
+                    backfill_archive_months=dict(sorted(C.Counter(r['month'] for r in new).items())))
+    return new, manifest
+
+
+def provenance(extraction, extraction_sha256, inputs, **more):
+    return {'extraction_source': extraction, 'pinned_repo': pinned.MANIFEST['repo'], 'pinned_commit': pinned.COMMIT,
+            'extraction_sha256': extraction_sha256, 'model': 'glm-5.3-flash', 'prompt_version': 'jobs-v2',
+            'normalizer_version': 'conservative-v1', 'inputs': inputs, **more}
+
+
+def materialize_live(dest):
+    rows = live_release_rows()
+    need(sorted({r['snapshot_date'] for r in rows}) == sorted(LIVE_RELEASE['snapshots']), 'release snapshots')
+    texts, manifests = texts_for(sorted(LIVE_RELEASE['snapshots']))
     need(set(texts) == {r['vacancy_id'] for r in rows}, 'local raw rows differ from the pinned release rows')
     validation = check_rows(rows, texts)
     pinned.load().check_extraction.fixtures()
     validation['pinned_regressions'] = 'check_extraction.fixtures passed'
-    return build(rows, dest, rel['name'], release_provenance(manifests), validation)
+    return build(rows, dest, LIVE_RELEASE['name'], release_provenance(manifests), validation)
+
+
+def regrounded(rows, inputs, dataset='historical'):
+    texts = {r['vacancy_id']: r['extraction_text'] for r in inputs}
+    need(set(texts) == {r['vacancy_id'] for r in rows}, 'extraction rows differ from the cleaned input rows')
+    return check_rows(rows, texts, dataset=dataset)
+
+
+def materialize_frozen(dest):
+    spec = HIST['frozen']
+    rows = frozen_rows()
+    inputs, manifest = historical_inputs(spec['input'])
+    validation = regrounded(rows, inputs)
+    src = f"https://github.com/{pinned.MANIFEST['repo']}/blob/{pinned.COMMIT}/{spec['extraction']}"
+    prov = provenance(src, pinned.MANIFEST['files'][spec['extraction']], manifest,
+                      cleaning='research-dump data/historical/scripts/clean_raw.py at the input commit; see its QUALITY_REPORT.md')
+    return build(rows, dest, spec['name'], prov, validation, fields=HISTORICAL_FIELDS,
+                 dimensions=HISTORICAL_DIMENSIONS, cohort='archive_month')
+
+
+def materialize_backfill(dest):
+    source = BACKFILL_DIR / BACKFILL_EXTRACTION
+    need(source.exists(), f'no committed backfill extraction at {source}')
+    rows = read_jsonl_gz(source)
+    inputs, manifest = backfill_inputs()
+    validation = regrounded(rows, inputs)
+    run = json.loads((BACKFILL_DIR / 'run-summary.json').read_text())
+    if dest.resolve() != BACKFILL_DIR.resolve():
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, dest / BACKFILL_EXTRACTION)
+        shutil.copy(BACKFILL_DIR / 'run-summary.json', dest / 'run-summary.json')
+    prov = provenance(f"release/{HIST['backfill']['name']}/{BACKFILL_EXTRACTION} (this repository)",
+                      sha256_file(source), manifest, run_summary='run-summary.json')
+    return build(rows, dest, HIST['backfill']['name'], prov, validation, fields=HISTORICAL_FIELDS,
+                 dimensions=HISTORICAL_DIMENSIONS, cohort='archive_month')
+
+
+def window_tables(rows_unique, audit, agg=None):
+    """Pinned report_jobs.WINDOWS on unique vacancies by original publication date."""
+    rj = pinned.load().report_jobs
+    totals, by_role, tools = [], [], []
+    for w, (lo, hi) in rj.WINDOWS.items():
+        subset = [r for r in rows_unique if r['original_posted_date'] and lo <= r['original_posted_date'] <= hi]
+        st = rj.stats(subset)
+        n = st['extracted_n']
+        removed = sum(a['is_repost'] for a in audit if a['original_posted_date'] and lo <= a['original_posted_date'] <= hi)
+        totals.append({'window': w, 'start': lo, 'end': hi, 'vacancies_n': st['n'], 'extracted_n': n,
+                       'reposts_removed_original_window': removed, 'ai_any_n': st['ai_any_n'], 'ai_any_pct': pct(st['ai_any_n'], n),
+                       'ai_developer_tool_n': st['ai_developer_tool_n'], 'ai_developer_tool_pct': pct(st['ai_developer_tool_n'], n)})
+        for role in rj.SIX_ROLES + ['other']:
+            rsub = [r for r in subset if rj.six_role(r) == role]
+            rs = rj.stats(rsub)
+            d = rs['extracted_n']
+            by_role.append({'window': w, 'title_role': role, 'vacancies_n': rs['n'], 'extracted_n': d,
+                            'ai_any_n': rs['ai_any_n'], 'ai_any_pct': pct(rs['ai_any_n'], d),
+                            'ai_developer_tool_n': rs['ai_developer_tool_n'], 'ai_developer_tool_pct': pct(rs['ai_developer_tool_n'], d)})
+        any_ctx = rj.tool_group_counts(subset)
+        dev_ctx = rj.tool_group_counts(subset, dev_only=True)
+        tools += [{'window': w, 'tool_group': g, 'any_context_n': any_ctx[g], 'any_context_pct': pct(any_ctx[g], n),
+                   'developer_tool_n': dev_ctx[g], 'developer_tool_pct': pct(dev_ctx[g], n), 'denominator': n}
+                  for g, _ in rj.TOOL_GROUPS]
+    if agg is not None:
+        write_csv(agg / 'windows.csv', list(by_role[0]), [dict(t, title_role='all') for t in totals] + by_role)
+        write_csv(agg / 'windows_tool_groups.csv', list(tools[0]), tools)
+    return totals
+
+
+def materialize_analysis(dest):
+    """Frozen historical + live release: the input of the published job-market analysis."""
+    rj = pinned.load().report_jobs
+    hist, live = frozen_rows(), live_release_rows()
+    rows = hist + live
+    summaries = {}
+    for name in [HIST['frozen']['name'], LIVE_RELEASE['name']] + ([HIST['backfill']['name']] if (BACKFILL_DIR / 'summary.json').exists() else []):
+        summ = json.loads((RELEASES / name / 'summary.json').read_text())
+        summaries[name] = {'rows': summ['counts']['rows'], 'summary_sha256': sha256_file(RELEASES / name / 'summary.json')}
+
+    def extra(unique, audit, agg):
+        out = {'windows': window_tables(unique, audit, agg)}
+        if (BACKFILL_DIR / BACKFILL_EXTRACTION).exists():
+            backfill = read_jsonl_gz(BACKFILL_DIR / BACKFILL_EXTRACTION)
+            keyed = [dict(r, dataset=dataset_key(r)) for r in rows + backfill]
+            canonical, audit2 = rj.dedup(keyed)
+            out['backfill_sensitivity'] = {'release': HIST['backfill']['name'], 'rows': len(backfill),
+                                           'unique_vacancies': len(canonical), 'windows': window_tables(canonical, audit2)}
+        return out
+
+    validation = {'component_releases': summaries,
+                  'note': 'rows are validated and re-grounded in their component releases; this release only links and aggregates them'}
+    prov = {'pinned_repo': pinned.MANIFEST['repo'], 'pinned_commit': pinned.COMMIT,
+            'components': [HIST['frozen']['name'], LIVE_RELEASE['name']],
+            'dedup': 'pinned report_jobs.dedup across both components (job ID, normalized URL, company+title+locations)',
+            'windows': 'pinned report_jobs.WINDOWS on original_posted_date'}
+    return build(rows, dest, HIST['analysis']['name'], prov, validation, dimensions=ANALYSIS_DIMENSIONS,
+                 cohort='dataset', tables=False, extra=extra)
+
+
+# Built in dependency order: the analysis release reads the component summaries.
+MATERIALIZERS = [(LIVE_RELEASE['name'], materialize_live), (HIST['frozen']['name'], materialize_frozen),
+                 (HIST['backfill']['name'], materialize_backfill), (HIST['analysis']['name'], materialize_analysis)]
 
 
 def cmd_materialize(a):
-    dest = RELEASES / pinned.MANIFEST['release']['name']
-    summary = materialize(dest)
-    print(json.dumps({'written': str(dest.relative_to(REPO)), **summary['counts'], 'validation': summary['validation']['status']}, indent=2))
+    for name, fn in MATERIALIZERS:
+        if fn is materialize_backfill and not (BACKFILL_DIR / BACKFILL_EXTRACTION).exists():
+            print(json.dumps({'skipped': name, 'reason': 'no committed backfill extraction; run historical-backfill --publish'}))
+            continue
+        dest = RELEASES / name
+        summary = fn(dest)
+        print(json.dumps({'written': str(dest.relative_to(REPO)), **summary['counts']}), flush=True)
+
+
+def cmd_historical_backfill(a):
+    """Extract the backfill rows with the pinned extractor, then validate and optionally publish."""
+    ej = pinned.load().extract_jobs
+    rows, manifest = backfill_inputs()
+    if a.limit:
+        rows = sorted((r for r in rows if r['extraction_text']), key=lambda r: r['vacancy_id'])[:a.limit]
+    out = WORK / 'historical-backfill'
+    root = out / 'pinned-root'
+    for d in ['data/historical/clean', 'data/historical/extracted', 'data/live/extracted', 'reports']:
+        (root / d).mkdir(parents=True, exist_ok=True)
+    with gzip.open(root / 'data/historical/clean/vacancies.jsonl.gz', 'wt'):
+        pass
+    ej.ROOT = root
+    ej.inputs = lambda live, snapshots=None: copy.deepcopy(rows)
+    code = 1
+    for attempt in range(1, a.attempts + 1):
+        sys.argv = ['extract_jobs.py', '--live-input', str(REPO), '--cache', a.cache, '--workers', str(a.workers)]
+        try:
+            ej.main()
+            code = 0
+        except SystemExit as e:
+            code = e.code or 0
+        if code == 0:
+            break
+        print(json.dumps({'attempt': attempt, 'status': 'some hashes failed; cached successes are reused'}), flush=True)
+    extracted = read_jsonl_gz(root / 'data/historical/extracted/vacancies.jsonl.gz')
+    summary = json.loads((root / 'reports/run-summary.json').read_text())
+    summary.update(limit=a.limit or None, attempts=attempt, finished_with_failed_hashes=code != 0, input=manifest)
+    validation = check_rows(extracted, {r['vacancy_id']: r['extraction_text'] for r in rows}, dataset='historical')
+    write_json(out / 'run-summary.json', summary)
+    write_json(out / 'validation.json', validation)
+    shutil.copy(root / 'data/historical/extracted/vacancies.jsonl.gz', out / 'extracted.jsonl.gz')
+    print(json.dumps({k: summary[k] for k in ['rows', 'selected', 'ok', 'failed', 'attempts']}))
+    if a.publish:
+        need(not a.limit, 'a --limit smoke run cannot be published as a release')
+        BACKFILL_DIR.mkdir(parents=True, exist_ok=True)
+        # Sorted, mtime-free copy so the committed extraction is deterministic.
+        text = ''.join(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n' for r in sorted(extracted, key=lambda r: r['vacancy_id']))
+        write_text(BACKFILL_DIR / BACKFILL_EXTRACTION, text)
+        run = {k: v for k, v in summary.items() if k != 'input'}
+        run['input'] = {k: v for k, v in manifest.items()}
+        write_json(BACKFILL_DIR / 'run-summary.json', run)
+        materialize_backfill(BACKFILL_DIR)
+        materialize_analysis(RELEASES / HIST['analysis']['name'])
+        print(json.dumps({'published': str(BACKFILL_DIR.relative_to(REPO))}))
 
 
 def cmd_check(a):
     p = pinned.load()
     p.check_extraction.fixtures()
     p.check_extraction.report_smoke()
-    committed = RELEASES / pinned.MANIFEST['release']['name']
-    with tempfile.TemporaryDirectory() as tmp:
-        fresh = Path(tmp) / 'release'
-        materialize(fresh)
-        want = sorted(str(x.relative_to(committed)) for x in committed.rglob('*') if x.is_file())
-        got = sorted(str(x.relative_to(fresh)) for x in fresh.rglob('*') if x.is_file())
-        need(want == got, f'release file set differs: {sorted(set(want) ^ set(got))}')
-        diff = [f for f in want if (committed / f).read_bytes() != (fresh / f).read_bytes()]
-        need(not diff, f'committed release differs from a fresh rebuild: {diff}')
-    print(json.dumps({'pinned_sha256': 'verified', 'pinned_regressions': 'fixtures and report_smoke passed',
-                      'release': str(committed.relative_to(REPO)), 'rebuild': 'byte-identical', 'files': len(want)}))
+    results = {}
+    for name, fn in MATERIALIZERS:
+        committed = RELEASES / name
+        if not committed.exists():
+            need(fn is materialize_backfill, f'release {name} is missing')
+            results[name] = 'not published'
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            fresh = Path(tmp) / 'release'
+            fn(fresh)
+            want = sorted(str(x.relative_to(committed)) for x in committed.rglob('*') if x.is_file())
+            got = sorted(str(x.relative_to(fresh)) for x in fresh.rglob('*') if x.is_file())
+            need(want == got, f'{name}: release file set differs: {sorted(set(want) ^ set(got))}')
+            diff = [f for f in want if (committed / f).read_bytes() != (fresh / f).read_bytes()]
+            need(not diff, f'{name}: committed release differs from a fresh rebuild: {diff}')
+        results[name] = f'byte-identical ({len(want)} files)'
+        print(json.dumps({name: results[name]}), flush=True)
+    print(json.dumps({'pinned_sha256': 'verified', 'pinned_regressions': 'fixtures and report_smoke passed', 'releases': results}))
 
 
 def main():
@@ -598,6 +882,13 @@ def main():
         if name in ('report', 'run'):
             s.add_argument('--publish', action='store_true', help='write to release/ instead of work/')
         s.set_defaults(fn=fn)
+    s = sub.add_parser('historical-backfill')
+    s.add_argument('--limit', type=int, default=0, help='bounded smoke: only the first N rows')
+    s.add_argument('--workers', type=int, default=8)
+    s.add_argument('--attempts', type=int, default=5, help='reruns; cached successes are reused')
+    s.add_argument('--cache', default=DEFAULT_CACHE)
+    s.add_argument('--publish', action='store_true', help='commit the extraction into release/ and rebuild')
+    s.set_defaults(fn=cmd_historical_backfill)
     sub.add_parser('materialize').set_defaults(fn=cmd_materialize)
     sub.add_parser('check').set_defaults(fn=cmd_check)
     a = ap.parse_args()
