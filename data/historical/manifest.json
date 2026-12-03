@@ -1,0 +1,747 @@
+{
+  "schema_version": 1,
+  "published_at": "2026-12-03",
+  "current_clean": {
+    "path": "clean/vacancies.jsonl.gz",
+    "rows": 12522,
+    "bytes": 22142187,
+    "sha256": "ac8032a24ed68db784031d7202fb8f28078d6414d20d5ddaf57c86c469ac0d2c",
+    "canonical_jsonl_sha256": "7f2456802c03956565a59c1d0f8e39b89a5cfe107ee8c73b6991b4e35e08a1e8",
+    "source_repo": "https://github.com/alexeygrigorev/research-dump",
+    "source_commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+    "source_path": "agentic-engineering-field-guide/data/historical/clean/vacancies.jsonl.gz",
+    "source_sha256": "ac8032a24ed68db784031d7202fb8f28078d6414d20d5ddaf57c86c469ac0d2c",
+    "input": {
+      "path": "agentic-engineering-field-guide/data/historical/raw/vacancies.jsonl.gz",
+      "rows": 12584,
+      "sha256": "3ccb5fcecd4053d8422ecd4d2135a1295fa23f39ee00f7d90789fa24f249cca6"
+    },
+    "cleaner": {
+      "path": "agentic-engineering-field-guide/data/historical/scripts/clean_raw.py",
+      "commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+      "code_sha256": {
+        "agentic-engineering-field-guide/data/historical/scripts/clean_raw.py": "af7ad35d1b8e9cb01fa304483df4ceb8e4c6ae6914ae4cdd03d52785c0afdb58",
+        "agentic-engineering-field-guide/data/historical/scripts/quality.py": "72c7edaa8454471daf55ce335c6d42794002d4f1ced1b27cc2a3c6df892a479f",
+        "agentic-engineering-field-guide/data/historical/scripts/build_raw.py": "189019a6c31c91ba04f4aba96a478a822d36e56feae99dfcff39c35652495d91",
+        "agentic-engineering-field-guide/data/historical/scripts/builtin_parse.py": "c04459291efff7ceab4282482d9a6f9add58878085da2b4cdf998c86fe710180",
+        "agentic-engineering-field-guide/data/historical/scripts/regions.py": "4354397068206bd64ecf81c1e2c93ccd9811b4e8bbdf5a0b52eb7d280b0c7630",
+        "agentic-engineering-field-guide/data/historical/scripts/roles.py": "5c6c2a9b0b1e004fb6d3babb9cdef302038d803f2a062346c1cfac5ed82a7670"
+      },
+      "reproduction": "Install beautifulsoup4 and run python -X utf8 agentic-engineering-field-guide/data/historical/scripts/clean_raw.py agentic-engineering-field-guide/data/historical/raw/vacancies.jsonl.gz <output-directory>. The transformation is local and makes no network calls.",
+      "record_order_and_canonical_content_equal_to_pinned_output": true,
+      "reproduced_gzip_sha256": "c47e9afcfb6432ce8b83281490dcc52fa2ac6cd71decd3e9e7027c61fba84b6e"
+    },
+    "counts": {
+      "raw_rows": 12584,
+      "clean_rows": 12522,
+      "rejected_placeholders": 9,
+      "second_stage_merges": 53,
+      "source_counts": {
+        "ashby": 271,
+        "builtin": 9118,
+        "greenhouse": 3133
+      },
+      "month_basis_counts": {
+        "capture": 10600,
+        "crawl_batch": 1922
+      }
+    },
+    "archive_month_counts": {
+      "2025-07": 728,
+      "2025-08": 640,
+      "2025-09": 662,
+      "2025-10": 799,
+      "2025-11": 2821,
+      "2025-12": 741,
+      "2026-01": 659,
+      "2026-02": 555,
+      "2026-03": 546,
+      "2026-04": 539,
+      "2026-05": 715,
+      "2026-06": 625,
+      "2026-07": 596,
+      "2026-08": 597,
+      "2026-09": 581,
+      "2026-10": 718
+    },
+    "archive_month_bounds": [
+      "2025-07",
+      "2026-10"
+    ],
+    "posted_date": {
+      "min": "2019-02-25",
+      "max": "2026-10-30",
+      "missing": 50,
+      "year_counts": {
+        "2019": 3,
+        "2020": 4,
+        "2021": 23,
+        "2022": 25,
+        "2023": 40,
+        "2024": 201,
+        "2025": 6699,
+        "2026": 5477,
+        "MISSING": 50
+      }
+    },
+    "identity_accounting": {
+      "raw_primary_ids": 12584,
+      "clean_primary_ids": 12522,
+      "second_stage_merged_ids": 53,
+      "rejected_ids": 9,
+      "all_raw_primary_ids_preserved": true,
+      "merged_record_metadata": [
+        {
+          "vacancy_id": "greenhouse:4068271007",
+          "job_id": "4068271007",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2023-11-07",
+          "url": "https://job-boards.greenhouse.io/ritual/jobs/4068271007",
+          "kept_vacancy_id": "builtin:3754711"
+        },
+        {
+          "vacancy_id": "greenhouse:4083940007",
+          "job_id": "4083940007",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2023-11-07",
+          "url": "https://job-boards.greenhouse.io/ritual/jobs/4083940007",
+          "kept_vacancy_id": "builtin:3741257"
+        },
+        {
+          "vacancy_id": "greenhouse:4109586005",
+          "job_id": "4109586005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2022-10-10",
+          "url": "https://job-boards.greenhouse.io/celestialai/jobs/4109586005",
+          "kept_vacancy_id": "builtin:2514100"
+        },
+        {
+          "vacancy_id": "greenhouse:4228219005",
+          "job_id": "4228219005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2023-03-29",
+          "url": "https://job-boards.greenhouse.io/underdogfantasy/jobs/4228219005",
+          "kept_vacancy_id": "builtin:7481424"
+        },
+        {
+          "vacancy_id": "greenhouse:4495424005",
+          "job_id": "4495424005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-01-27",
+          "url": "https://job-boards.greenhouse.io/uniswaplabs/jobs/4495424005",
+          "kept_vacancy_id": "builtin:3951439"
+        },
+        {
+          "vacancy_id": "greenhouse:4498152005",
+          "job_id": "4498152005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2024-11-26",
+          "url": "https://job-boards.greenhouse.io/underdogfantasy/jobs/4498152005",
+          "kept_vacancy_id": "builtin:7467336"
+        },
+        {
+          "vacancy_id": "greenhouse:4498167005",
+          "job_id": "4498167005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2024-11-26",
+          "url": "https://job-boards.greenhouse.io/underdogfantasy/jobs/4498167005",
+          "kept_vacancy_id": "builtin:7467335"
+        },
+        {
+          "vacancy_id": "greenhouse:4507255101",
+          "job_id": "4507255101",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-01-03",
+          "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4507255101",
+          "kept_vacancy_id": "builtin:6354139"
+        },
+        {
+          "vacancy_id": "greenhouse:4525877005",
+          "job_id": "4525877005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-02-05",
+          "url": "https://job-boards.greenhouse.io/aptoslabs/jobs/4525877005",
+          "kept_vacancy_id": "builtin:4006968"
+        },
+        {
+          "vacancy_id": "greenhouse:4529066005",
+          "job_id": "4529066005",
+          "source": "greenhouse",
+          "month": "2026-07",
+          "posted_date": "2025-02-12",
+          "url": "https://job-boards.greenhouse.io/joinparadigm/jobs/4529066005",
+          "kept_vacancy_id": "builtin:4043160"
+        },
+        {
+          "vacancy_id": "greenhouse:4554975006",
+          "job_id": "4554975006",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-03-28",
+          "url": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4554975006",
+          "kept_vacancy_id": "builtin:7503760"
+        },
+        {
+          "vacancy_id": "greenhouse:4580755101",
+          "job_id": "4580755101",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-01",
+          "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4580755101",
+          "kept_vacancy_id": "builtin:6553930"
+        },
+        {
+          "vacancy_id": "greenhouse:4586366005",
+          "job_id": "4586366005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-15",
+          "url": "https://job-boards.greenhouse.io/uniswaplabs/jobs/4586366005",
+          "kept_vacancy_id": "builtin:6642855"
+        },
+        {
+          "vacancy_id": "greenhouse:4587364005",
+          "job_id": "4587364005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-17",
+          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4587364005",
+          "kept_vacancy_id": "builtin:6662718"
+        },
+        {
+          "vacancy_id": "greenhouse:4587369005",
+          "job_id": "4587369005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-17",
+          "url": "https://job-boards.greenhouse.io/uniswaplabs/jobs/4587369005",
+          "kept_vacancy_id": "builtin:6664721"
+        },
+        {
+          "vacancy_id": "greenhouse:4589592005",
+          "job_id": "4589592005",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-23",
+          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4589592005",
+          "kept_vacancy_id": "builtin:6706288"
+        },
+        {
+          "vacancy_id": "greenhouse:4608650006",
+          "job_id": "4608650006",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-09",
+          "url": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4608650006",
+          "kept_vacancy_id": "builtin:7350253"
+        },
+        {
+          "vacancy_id": "greenhouse:4691513007",
+          "job_id": "4691513007",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-03-27",
+          "url": "https://job-boards.greenhouse.io/temporaltechnologies/jobs/4691513007",
+          "kept_vacancy_id": "builtin:4549990"
+        },
+        {
+          "vacancy_id": "greenhouse:4742181007",
+          "job_id": "4742181007",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "",
+          "url": "https://job-boards.greenhouse.io/hiro/jobs/4742181007",
+          "kept_vacancy_id": "builtin:6291072"
+        },
+        {
+          "vacancy_id": "greenhouse:4932680007",
+          "job_id": "4932680007",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-06",
+          "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/4932680007",
+          "kept_vacancy_id": "builtin:7313420"
+        },
+        {
+          "vacancy_id": "greenhouse:4941103007",
+          "job_id": "4941103007",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-10",
+          "url": "https://job-boards.greenhouse.io/eclinicalsolutions/jobs/4941103007",
+          "kept_vacancy_id": "builtin:7369221"
+        },
+        {
+          "vacancy_id": "greenhouse:4956908",
+          "job_id": "4956908",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2023-03-28",
+          "url": "https://job-boards.greenhouse.io/clearstreet/jobs/4956908",
+          "kept_vacancy_id": "builtin:1715215"
+        },
+        {
+          "vacancy_id": "greenhouse:4961366008",
+          "job_id": "4961366008",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-21",
+          "url": "https://job-boards.greenhouse.io/circleso/jobs/4961366008",
+          "kept_vacancy_id": "builtin:7483514"
+        },
+        {
+          "vacancy_id": "greenhouse:5100405",
+          "job_id": "5100405",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2024-08-22",
+          "url": "https://job-boards.greenhouse.io/drweng/jobs/5100405",
+          "kept_vacancy_id": "builtin:3170523"
+        },
+        {
+          "vacancy_id": "greenhouse:5278037004",
+          "job_id": "5278037004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2024-08-26",
+          "url": "https://job-boards.greenhouse.io/dataikujobs/jobs/5278037004",
+          "kept_vacancy_id": "builtin:3183721"
+        },
+        {
+          "vacancy_id": "greenhouse:5278066004",
+          "job_id": "5278066004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2024-08-26",
+          "url": "https://job-boards.greenhouse.io/dataikujobs/jobs/5278066004",
+          "kept_vacancy_id": "builtin:3183718"
+        },
+        {
+          "vacancy_id": "greenhouse:5420321004",
+          "job_id": "5420321004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-01-20",
+          "url": "https://job-boards.greenhouse.io/dataikujobs/jobs/5420321004",
+          "kept_vacancy_id": "builtin:3828358"
+        },
+        {
+          "vacancy_id": "greenhouse:5552232004",
+          "job_id": "5552232004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-05-28",
+          "url": "https://job-boards.greenhouse.io/clockworksystems/jobs/5552232004",
+          "kept_vacancy_id": "builtin:6325261"
+        },
+        {
+          "vacancy_id": "greenhouse:5560584004",
+          "job_id": "5560584004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-06-10",
+          "url": "https://job-boards.greenhouse.io/definitivehcindia/jobs/5560584004",
+          "kept_vacancy_id": "builtin:6403476"
+        },
+        {
+          "vacancy_id": "greenhouse:5569331004",
+          "job_id": "5569331004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-06-20",
+          "url": "https://job-boards.greenhouse.io/clockworksystems/jobs/5569331004",
+          "kept_vacancy_id": "builtin:6477545"
+        },
+        {
+          "vacancy_id": "greenhouse:5670630004",
+          "job_id": "5670630004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-06",
+          "url": "https://job-boards.greenhouse.io/sage49/jobs/5670630004",
+          "kept_vacancy_id": "builtin:7314025"
+        },
+        {
+          "vacancy_id": "greenhouse:5692677004",
+          "job_id": "5692677004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-29",
+          "url": "https://job-boards.greenhouse.io/sage49/jobs/5692677004",
+          "kept_vacancy_id": "builtin:7314032"
+        },
+        {
+          "vacancy_id": "greenhouse:5702121004",
+          "job_id": "5702121004",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-11-06",
+          "url": "https://job-boards.greenhouse.io/clockworksystems/jobs/5702121004",
+          "kept_vacancy_id": "builtin:6257069"
+        },
+        {
+          "vacancy_id": "greenhouse:6337933003",
+          "job_id": "6337933003",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-01-28",
+          "url": "https://job-boards.greenhouse.io/pulumicorporation/jobs/6337933003",
+          "kept_vacancy_id": "builtin:3961420"
+        },
+        {
+          "vacancy_id": "greenhouse:6666126003",
+          "job_id": "6666126003",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-31",
+          "url": "https://job-boards.greenhouse.io/metropolis/jobs/6666126003",
+          "kept_vacancy_id": "builtin:6779068"
+        },
+        {
+          "vacancy_id": "greenhouse:6671212003",
+          "job_id": "6671212003",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-08-04",
+          "url": "https://job-boards.greenhouse.io/metropolis/jobs/6671212003",
+          "kept_vacancy_id": "builtin:6805979"
+        },
+        {
+          "vacancy_id": "greenhouse:6671250003",
+          "job_id": "6671250003",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-08-04",
+          "url": "https://job-boards.greenhouse.io/metropolis/jobs/6671250003",
+          "kept_vacancy_id": "builtin:6805984"
+        },
+        {
+          "vacancy_id": "greenhouse:6671393003",
+          "job_id": "6671393003",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-08-04",
+          "url": "https://job-boards.greenhouse.io/metropolis/jobs/6671393003",
+          "kept_vacancy_id": "builtin:6805974"
+        },
+        {
+          "vacancy_id": "greenhouse:6675504",
+          "job_id": "6675504",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-08-13",
+          "url": "https://job-boards.greenhouse.io/clearstreet/jobs/6675504",
+          "kept_vacancy_id": "builtin:6876911"
+        },
+        {
+          "vacancy_id": "greenhouse:6921626",
+          "job_id": "6921626",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-06-04",
+          "url": "https://job-boards.greenhouse.io/clearstreet/jobs/6921626",
+          "kept_vacancy_id": "builtin:6364936"
+        },
+        {
+          "vacancy_id": "greenhouse:6987115",
+          "job_id": "6987115",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-14",
+          "url": "https://job-boards.greenhouse.io/drweng/jobs/6987115",
+          "kept_vacancy_id": "builtin:6626650"
+        },
+        {
+          "vacancy_id": "greenhouse:6987120",
+          "job_id": "6987120",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-14",
+          "url": "https://job-boards.greenhouse.io/drweng/jobs/6987120",
+          "kept_vacancy_id": "builtin:6626651"
+        },
+        {
+          "vacancy_id": "greenhouse:7012891",
+          "job_id": "7012891",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-13",
+          "url": "https://job-boards.greenhouse.io/drweng/jobs/7012891",
+          "kept_vacancy_id": "builtin:6625239"
+        },
+        {
+          "vacancy_id": "greenhouse:7012905",
+          "job_id": "7012905",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-13",
+          "url": "https://job-boards.greenhouse.io/drweng/jobs/7012905",
+          "kept_vacancy_id": "builtin:6625238"
+        },
+        {
+          "vacancy_id": "greenhouse:7057598",
+          "job_id": "7057598",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-07-08",
+          "url": "https://job-boards.greenhouse.io/wikimedia/jobs/7057598",
+          "kept_vacancy_id": "builtin:6596861"
+        },
+        {
+          "vacancy_id": "greenhouse:7492370003",
+          "job_id": "7492370003",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-08",
+          "url": "https://job-boards.greenhouse.io/metropolis/jobs/7492370003",
+          "kept_vacancy_id": "builtin:7336088"
+        },
+        {
+          "vacancy_id": "greenhouse:8124721002",
+          "job_id": "8124721002",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-08-18",
+          "url": "https://job-boards.greenhouse.io/thedutchie/jobs/8124721002",
+          "kept_vacancy_id": "builtin:6910188"
+        },
+        {
+          "vacancy_id": "greenhouse:8189071002",
+          "job_id": "8189071002",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-09-29",
+          "url": "https://job-boards.greenhouse.io/miqdigital/jobs/8189071002",
+          "kept_vacancy_id": "builtin:3301881"
+        },
+        {
+          "vacancy_id": "greenhouse:8207904002",
+          "job_id": "8207904002",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-10",
+          "url": "https://job-boards.greenhouse.io/thedutchie/jobs/8207904002",
+          "kept_vacancy_id": "builtin:7370107"
+        },
+        {
+          "vacancy_id": "greenhouse:8208195002",
+          "job_id": "8208195002",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-10",
+          "url": "https://job-boards.greenhouse.io/thedutchie/jobs/8208195002",
+          "kept_vacancy_id": "builtin:7370955"
+        },
+        {
+          "vacancy_id": "greenhouse:8226991002",
+          "job_id": "8226991002",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-27",
+          "url": "https://job-boards.greenhouse.io/thedutchie/jobs/8226991002",
+          "kept_vacancy_id": "builtin:7491968"
+        },
+        {
+          "vacancy_id": "greenhouse:8227119002",
+          "job_id": "8227119002",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-10-27",
+          "url": "https://job-boards.greenhouse.io/thedutchie/jobs/8227119002",
+          "kept_vacancy_id": "builtin:7491974"
+        },
+        {
+          "vacancy_id": "greenhouse:8243182002",
+          "job_id": "8243182002",
+          "source": "greenhouse",
+          "month": "2025-11",
+          "posted_date": "2025-11-07",
+          "url": "https://job-boards.greenhouse.io/thedutchie/jobs/8243182002",
+          "kept_vacancy_id": "builtin:7642542"
+        }
+      ],
+      "rejected_record_metadata": [
+        {
+          "vacancy_id": "builtin:2476868",
+          "job_id": "2476868",
+          "source": "builtin",
+          "month": "2025-09",
+          "posted_date": "2025-08-25",
+          "url": "https://builtin.com/job/engineering-manager/2476868",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:3832353",
+          "job_id": "3832353",
+          "source": "builtin",
+          "month": "2025-12",
+          "posted_date": "2025-04-11",
+          "url": "https://builtin.com/job/technical-lead-dot-net-full-stack/3832353",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:6366651",
+          "job_id": "6366651",
+          "source": "builtin",
+          "month": "2026-04",
+          "posted_date": "2026-04-09",
+          "url": "https://builtin.com/job/senior-backend-developer-python/6366651",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:8369793",
+          "job_id": "8369793",
+          "source": "builtin",
+          "month": "2026-06",
+          "posted_date": "2026-06-04",
+          "url": "https://builtin.com/job/lead-speciality-software-engineer-blockchain/8369793",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:9094766",
+          "job_id": "9094766",
+          "source": "builtin",
+          "month": "2026-05",
+          "posted_date": "2026-05-15",
+          "url": "https://builtin.com/job/senior-software-engineer-java-spring-boot-microservices/9094766",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:9094771",
+          "job_id": "9094771",
+          "source": "builtin",
+          "month": "2026-06",
+          "posted_date": "2026-05-15",
+          "url": "https://builtin.com/job/capital-market-electronic-trading-specialty-software-engineering-senior-manager/9094771",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:9279730",
+          "job_id": "9279730",
+          "source": "builtin",
+          "month": "2026-06",
+          "posted_date": "2026-05-20",
+          "url": "https://builtin.com/job/senior-software-engineer-full-stack-engineer-net-java-ai-ml/9279730",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:9383437",
+          "job_id": "9383437",
+          "source": "builtin",
+          "month": "2026-06",
+          "posted_date": "2026-05-15",
+          "url": "https://builtin.com/job/lead-software-engineer/9383437",
+          "reject_reason": "empty_or_placeholder_description"
+        },
+        {
+          "vacancy_id": "builtin:9424544",
+          "job_id": "9424544",
+          "source": "builtin",
+          "month": "2026-06",
+          "posted_date": "2026-05-20",
+          "url": "https://builtin.com/job/senior-software-engineer-java-full-stack-gen-ai/9424544",
+          "reject_reason": "empty_or_placeholder_description"
+        }
+      ],
+      "preserved_fields": [
+        "vacancy_id",
+        "job_id",
+        "source",
+        "month",
+        "posted_date",
+        "url"
+      ]
+    },
+    "frozen_jobs_v2_identity_overlap": {
+      "frozen_input_ids": 11292,
+      "current_clean_primary_ids": 10849,
+      "current_clean_dup_ids_aliases": 443,
+      "rejects": 0,
+      "not_accounted": 0
+    },
+    "upstream_audit_file_references": {
+      "clean/rejects.jsonl.gz": {
+        "sha256": "f7eaf99efe7cbc75c7565cbb0423edf1fb320ecfa05a5fe33013ca64400fdc32",
+        "rows": 9
+      },
+      "clean/dedupe2_merges.jsonl": {
+        "sha256": "709b110483966d13fdebe32f0afd0fb0d8c59f65daf49a0d1cbc4534e810e51c",
+        "rows": 53
+      },
+      "clean/summary.json": {
+        "sha256": "39889dc50334f0cefd18bbb79bf33e14588b5bd486ab230622830bc8ef65b7d4"
+      }
+    }
+  },
+  "frozen_jobs_v2_clean_input": {
+    "path": "baseline/jobs-v2-vacancies.jsonl.gz",
+    "rows": 11292,
+    "bytes": 20024571,
+    "sha256": "7b61296d8c381bd73286089a4dc9f6ea07b3922673143bfc493ea8729d01db20",
+    "source_repo": "https://github.com/alexeygrigorev/research-dump",
+    "source_commit": "30ab37b7a287ede1d9361ca16ca147914e9a402d",
+    "source_path": "agentic-engineering-field-guide/data/historical/clean/vacancies.jsonl.gz",
+    "verified_against_extraction": {
+      "source_commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+      "path": "agentic-engineering-field-guide/data/historical/extracted/vacancies.jsonl.gz",
+      "rows": 11292,
+      "sha256": "564b745c7ae99664d35629a1a4908e33836fd8dc251939256ff10cab078be8ed",
+      "identity_sets_equal": true,
+      "metadata_fields_equal": [
+        "job_id",
+        "source",
+        "month",
+        "posted_date",
+        "url",
+        "company",
+        "title",
+        "locations",
+        "remote",
+        "first_seen",
+        "last_seen",
+        "content_hash",
+        "region",
+        "employment_type"
+      ]
+    }
+  },
+  "sources": {
+    "vacancies": [
+      "Built In postings from Common Crawl and Internet Archive Wayback Machine",
+      "Greenhouse and Ashby job pages from Common Crawl"
+    ],
+    "row_level_provenance_fields": [
+      "source",
+      "url",
+      "month",
+      "posted_date",
+      "first_seen",
+      "last_seen",
+      "archive",
+      "crawl"
+    ],
+    "source_notes": "See pinned upstream raw/README.md and clean/README.md; month is first archive capture when available, otherwise crawl-batch month as marked by month_basis.",
+    "upstream_license_file_found": false,
+    "target_repo_license_file_found": false,
+    "license_note": "No standalone license file was found in the pinned source repository snapshot or the target repository. No new license is assigned to third-party posting text; source and URL provenance are retained."
+  },
+  "privacy_scan": {
+    "structured_contact_or_secret_field_names": [],
+    "recognized_credential_or_private_key_patterns": 0,
+    "public_description_email_matches": 2692,
+    "rows_with_email_matches": 2357,
+    "public_description_phone_like_matches": 539,
+    "rows_with_phone_like_matches": 532,
+    "redactions": 0,
+    "note": "Email and phone-like strings occur in publicly archived job descriptions and were retained as source text. No structured contact fields or known credential patterns were detected."
+  }
+}
