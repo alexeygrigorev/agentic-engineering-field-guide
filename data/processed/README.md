@@ -11,7 +11,7 @@ As of December 3, 2026:
 - Processed and committed. The release [jobs-v2-builtin-live-2026-11](release/jobs-v2-builtin-live-2026-11/REPORT.md) covers the November 14 and November 25 snapshots. It has 7,094 input rows and 7,016 unique vacancies. 7,061 rows were extracted, 32 failed validation and 1 had no description.
 - Not processed. The November 13 pilot has 1,341 rows from 15 locations. Normalization runs offline on all 1,341 rows (1,323 unique texts). On December 3, a live smoke run extracted, validated and reported 3 of those texts with 3 successes. Smoke output is not committed and is not a release.
 - December. The December 3 manual Built In snapshot was staged. The repository has no December processed release.
-- Historical archives. See [the historical data inventory](../historical/) for the cleaned archive and the frozen input used for the initial analysis. This processing pipeline's released tables cover the November live Built In snapshots.
+- Historical archives. See [the historical data inventory](../historical/) for the cleaned archive and the frozen input used for the initial analysis. The [trend inputs](release/jobs-v2-trend-inputs/) include both archive and live extractions. The tabular release covers the November live Built In snapshots.
 
 ## Pipeline
 

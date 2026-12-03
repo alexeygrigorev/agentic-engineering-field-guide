@@ -19,4 +19,4 @@ The [dated live snapshots](live/data/scrapes/) contain only Built In postings. T
 
 ## Processed Records
 
-The analysis uses structured extractions from job descriptions, including AI used to develop software, AI work in the product, and other explicitly mentioned skills. Each extracted claim is tied to text in the source description. See the [processed data](processed/) for commands and the [methodology](../job-market/) for the schema.
+The analysis uses structured extractions from job descriptions, including AI used to develop software, AI work in the product, and other explicitly mentioned skills. Each extracted claim is tied to text in the source description. See the [processed trend inputs](processed/release/jobs-v2-trend-inputs/) for historical and live extraction records. The [processing pipeline](processed/) shows how to process new snapshots.

@@ -1,6 +1,6 @@
 # Agentic Engineering Field Guide - analysis and folder design
 
-This is a proposal. It records the recommended analysis and folder arrangement. Nothing else in the repository was moved or changed with it.
+This records Fable's design proposal. The implemented structure is linked from the [Field Guide](README.md). See the [data inventory](data/) for the files that shipped.
 
 Status on December 3, 2026: `data/processed/` landed on `main` after this design was drafted, with the live release `jobs-v2-builtin-live-2026-11`. The layout below uses that folder for extracted data and reports instead of a separate `data/extracted/` and `data/reports/`.
 
@@ -8,7 +8,7 @@ Status on December 3, 2026: `data/processed/` landed on `main` after this design
 
 The AI Engineering Field Guide describes a role: skills, interviews, learning paths, portfolio. This guide describes a change in existing roles over a year. The unit is a trend, the time axis is the posting's publication month, and there are two kinds of evidence that must not be mixed: what employers write in postings, and what Alexey and Hugo do or surveyed.
 
-Three things in the current tree follow the old shape and get in the way:
+The tree before the reorganization had three issues:
 
 - `role/` holds trend pages, not a role description.
 - `interview/`, `learning-paths/`, `portfolio/`, `webinars/`, `awesome.md` are one-line placeholders.

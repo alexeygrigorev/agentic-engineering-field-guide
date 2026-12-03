@@ -1,0 +1,33 @@
+{
+  "repository": "alexeygrigorev/research-dump",
+  "commit": "7bcf7cc507187b4747850ffcf644c3da7378f04e",
+  "files": {
+    "historical.jsonl.gz": {
+      "upstream_path": "agentic-engineering-field-guide/data/historical/extracted/vacancies.jsonl.gz",
+      "upstream_sha256": "564b745c7ae99664d35629a1a4908e33836fd8dc251939256ff10cab078be8ed",
+      "sha256": "5fb94b9bd8121f5ecdeac6c281a2f271c8b9cf95458dcd2a6c82ac6d086e582f",
+      "rows": 11292,
+      "omitted_fields": [
+        "request_id",
+        "usage_attempts"
+      ]
+    },
+    "live.jsonl.gz": {
+      "upstream_path": "agentic-engineering-field-guide/data/live/extracted/vacancies.jsonl.gz",
+      "upstream_sha256": "ccb121d9e78653bd9983e32dc9490e250abff235933cb3b6432148aab52aaa49",
+      "sha256": "726560d8a45ee35246e897e1a80f17937db67523c256a91140fa95bf52bfc0a4",
+      "rows": 7094,
+      "omitted_fields": [
+        "request_id",
+        "usage_attempts"
+      ]
+    },
+    "dedup-audit.jsonl.gz": {
+      "upstream_path": "agentic-engineering-field-guide/reports/dedup-audit.jsonl.gz",
+      "upstream_sha256": "28762bf4e39d557fad4333febd17acaa017f0dde139ce9e13ef48487e281c331",
+      "sha256": "28762bf4e39d557fad4333febd17acaa017f0dde139ce9e13ef48487e281c331",
+      "rows": 18386,
+      "omitted_fields": []
+    }
+  }
+}

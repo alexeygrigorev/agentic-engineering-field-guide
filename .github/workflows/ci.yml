@@ -25,3 +25,10 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv run python -m py_compile scripts/*.py
       - run: uv run python scripts/pipeline.py check
+      - name: Reproduce archive trend counts
+        working-directory: .
+        run: |
+          inputs=data/processed/release/jobs-v2-trend-inputs
+          counts="$RUNNER_TEMP/archived-ai-mentions-by-month.csv"
+          python3 analysis/recount_mentions.py "$inputs/historical.jsonl.gz" "$inputs/live.jsonl.gz" "$inputs/dedup-audit.jsonl.gz" --archive-monthly-csv "$counts" > /dev/null
+          cmp analysis/archived-ai-mentions-by-month.csv "$counts"
