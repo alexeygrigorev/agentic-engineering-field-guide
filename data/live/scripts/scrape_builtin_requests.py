@@ -104,7 +104,7 @@ def fetch_page(url: str, retries: int = 3) -> str | None:
     """Fetch a page directly and stop on access or rate-limit responses."""
     for attempt in range(retries):
         try:
-            time.sleep(2)
+            time.sleep(3)
             with requests.Session() as session:
                 session.trust_env = False
                 resp = session.get(url, headers=HEADERS, timeout=60)

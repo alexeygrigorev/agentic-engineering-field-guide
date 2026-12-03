@@ -48,7 +48,7 @@ def fetch_html(url, timeout=60, retries=3):
     """Fetch HTML from a single URL with retries."""
     for attempt in range(retries):
         try:
-            time.sleep(2)
+            time.sleep(3)
             with requests.Session() as session:
                 session.trust_env = False
                 response = session.get(
