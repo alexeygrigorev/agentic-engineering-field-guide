@@ -12,8 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv run python -m py_compile scripts/*.py
+      - run: uv run python -m py_compile guide_config.py scripts/*.py
       - run: uv run python scripts/check_config.py
+      - name: Entry points run the pinned shared collector
+        run: |
+          uv run python scripts/run_monthly.py --help
+          uv run python -c "import field_guide_core; print(field_guide_core.__file__)"
       - run: bash -n run_monthly.sh scheduled_run.sh
   processed-data:
     runs-on: ubuntu-latest

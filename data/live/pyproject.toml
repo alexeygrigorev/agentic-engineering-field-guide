@@ -4,12 +4,5 @@ version = "0.1.0"
 description = "Monthly live snapshot of software engineering job postings from Built In"
 requires-python = ">=3.13"
 dependencies = [
-    "beautifulsoup4>=4.14.3",
-    "html5lib>=1.1",
-    "lxml>=6.0.2",
-    "pandas>=3.0.1",
-    "pycountry>=26.2.16",
-    "python-dotenv>=1.2.1",
-    "pyyaml>=6.0.3",
-    "requests>=2.32.5",
+    "field-guide-core @ git+https://github.com/alexeygrigorev/field-guide-core@5381618c8fbe232ac17c5f215ed37bb00f22405c",
 ]

@@ -46,4 +46,6 @@ cd data/live
 ./run_monthly.sh
 ```
 
+The collection code is the shared [field-guide-core](https://github.com/alexeygrigorev/field-guide-core) package, pinned by commit in [pyproject.toml](../data/live/pyproject.toml); this guide keeps only its [city, role and layout config](../data/live/guide_config.py) and the entry points under `data/live/scripts/`. Bounded runs: `./run_monthly.sh --cities london --roles "Software Engineer" --pages-per-role 1`.
+
 Pass `--date YYYY-MM-DD` if you need to label the collection with an explicit date. The [monthly timer](../data/live/systemd/agentic-jobs-monthly.timer) runs on the 25th.
