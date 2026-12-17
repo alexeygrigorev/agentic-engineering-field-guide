@@ -4,5 +4,5 @@ version = "0.1.0"
 description = "Monthly live snapshot of software engineering job postings from Built In"
 requires-python = ">=3.13"
 dependencies = [
-    "field-guide-core @ git+https://github.com/alexeygrigorev/field-guide-core@5381618c8fbe232ac17c5f215ed37bb00f22405c",
+    "field-guide-core @ git+https://github.com/alexeygrigorev/field-guide-core@633754d59e5c4ce2c9eba6f29d5bc920ab8b9176",
 ]
