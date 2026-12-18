@@ -43,10 +43,11 @@ uv.lock
 research_html/
 jobs/*.json
 jobs/*.html
-jobs/raw
 **/*.pkl
 **/*.parquet
+# Job pages and the failed queue are ignored in data/live/.gitignore, next to the folders.
 
 # Work in progress
 /_work-in-progress/
 .tmp/
+.local/
